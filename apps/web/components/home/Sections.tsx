@@ -1,18 +1,15 @@
 "use client";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BookOpen, Cpu, Database, Eye, GitBranch, Globe2, Lock, Microscope, ShieldCheck, Workflow } from "lucide-react";
-import { PLATFORM_LINKS } from "@/components/site/nav";
+import { ArrowRight } from "lucide-react";
 import { ARTICLES } from "@/lib/learn";
 import { fmtPct, STATE_LABEL, useMarketFetch, type MoversResponse, type NewsResponse } from "@/lib/market";
 import { useSessions } from "@/components/market/Sessions";
 import { StatusBadge } from "@/components/market/Status";
-import { reveal, SectionHead } from "./Kinetic";
+import { SectionHead } from "./Kinetic";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Section({ id, children, className = "" }: { id?: string; children: React.ReactNode; className?: string }) {
-  return <section id={id} className={`relative scroll-mt-20 border-t border-line/50 py-20 md:py-28 ${className}`}><div className="mx-auto max-w-[1440px] px-5 md:px-8">{children}</div></section>;
+  return <section id={id} className={`relative scroll-mt-20 border-t border-line py-12 md:py-16 ${className}`}><div className="mx-auto max-w-[1440px] px-5 md:px-8">{children}</div></section>;
 }
 
 /* ---------------------------------------------------------------- Insights */
@@ -31,13 +28,13 @@ function FactCards() {
     { k: "Latest economy headline", v: n ? n.source : null, d: n ? n.title : null, s: n ? new Date(n.published_at * 1000).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) + " IST" : "Publisher RSS", href: n?.url },
   ];
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid sm:grid-cols-2 [&>*]:border-line max-sm:divide-y sm:[&>*:nth-child(-n+2)]:border-b sm:[&>*:nth-child(odd)]:border-r">
       {facts.map((f) => (
-        <div key={f.k} className="rounded-xl border border-line/60 bg-bg/40 p-4">
-          <div className="label">{f.k}</div>
-          <div className="mt-2 min-h-[1.75rem] text-lg font-semibold tracking-tight">{f.v ?? <span className="inline-block h-5 w-32 animate-pulse rounded bg-raised" />}</div>
+        <div key={f.k} className="p-4">
+          <div className="text-[13px] text-subtle">{f.k}</div>
+          <div className="num mt-1.5 min-h-[1.75rem] text-lg font-semibold">{f.v ?? <span className="inline-block h-5 w-32 animate-pulse rounded-sm bg-raised" />}</div>
           <p className="mt-1 line-clamp-2 min-h-[2rem] text-xs text-muted">{f.href ? <a href={f.href} target="_blank" rel="noopener noreferrer" className="hover:text-fg hover:underline">{f.d}</a> : f.d}</p>
-          <div className="mt-2 text-[10px] text-subtle">Source: {f.s}</div>
+          <div className="mt-2 text-[11px] text-subtle">Source: {f.s}</div>
         </div>
       ))}
     </div>
@@ -45,40 +42,39 @@ function FactCards() {
 }
 
 export function Insights() {
-  const reduce = useReducedMotion();
   const movers = useMarketFetch<MoversResponse>("/market/movers?market=nse&kind=gainers&limit=1", 120000);
   const picks = ["backtesting-pitfalls", "options-basics", "position-sizing", "reading-rsi"].map((s) => ARTICLES.find((a) => a.slug === s)!);
   return (
     <Section id="insights">
-      <SectionHead eyebrow="Market insights & analysis" title="Facts, education and research — never blurred together."
-        sub="Every card says what it is. Data-driven facts come straight from the feeds above; education explains how markets and tools work; research and recommendations are reserved for SEBI-registered analysts."
-        action={<Link href="/learn" className="btn-ghost h-10 shrink-0">Learning Academy <ArrowRight size={14} /></Link>} />
-      <div className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-        <motion.div {...(reduce ? {} : reveal)} className="card-premium p-5 md:p-6">
-          <div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent"><Database size={14} /> Factual · from real data</span>{movers.data ? <StatusBadge status={movers.data.status} /> : null}</div>
-          <h3 className="mt-3 text-xl font-semibold tracking-tight">Today in the data</h3>
-          <p className="mt-1 text-sm text-muted">Computed from the same sources as the dashboard. No commentary, no prediction.</p>
-          <div className="mt-5"><FactCards /></div>
-        </motion.div>
-        <div className="grid gap-5">
-          <motion.div {...(reduce ? {} : reveal)} className="card-premium p-5 md:p-6">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent2"><BookOpen size={14} /> Education</span>
-            <ul className="mt-4 divide-y divide-line/50">
+      <SectionHead eyebrow="Facts and education" title="What the data says today, and how to read it"
+        sub="Facts on the left are computed from the same feeds as the board above. The articles explain concepts. We do not publish buy or sell calls."
+        action={<Link href="/learn" className="btn-ghost h-9 shrink-0">All articles <ArrowRight size={14} /></Link>} />
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <div className="rounded-md border border-line bg-surface">
+          <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+            <h3 className="text-[13px] font-semibold">Today in the data</h3>
+            {movers.data ? <StatusBadge status={movers.data.status} /> : null}
+          </div>
+          <FactCards />
+        </div>
+        <div className="flex flex-col gap-6">
+          <div className="rounded-md border border-line bg-surface">
+            <div className="border-b border-line px-4 py-2.5"><h3 className="text-[13px] font-semibold">Learning articles</h3></div>
+            <ul className="divide-y divide-line">
               {picks.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/learn/${a.slug}`} className="group flex items-start justify-between gap-4 py-3">
-                    <span><span className="block text-[11px] uppercase tracking-wider text-subtle">{a.category} · {a.minutes} min</span><span className="mt-1 block font-medium leading-snug group-hover:text-accent">{a.title}</span></span>
-                    <ArrowUpRight size={16} className="mt-1 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                  <Link href={`/learn/${a.slug}`} className="group flex items-baseline justify-between gap-4 px-4 py-3 hover:bg-raised">
+                    <span className="font-medium leading-snug group-hover:text-accent">{a.title}</span>
+                    <span className="shrink-0 text-[12px] text-subtle">{a.category} · {a.minutes} min</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[11px] text-subtle">Topics: technical and fundamental concepts, commodity and forex basics, options & derivatives, algorithmic trading, risk management.</p>
-          </motion.div>
-          <motion.div {...(reduce ? {} : reveal)} className="relative overflow-hidden rounded-2xl border border-dashed border-line p-5 md:p-6">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-subtle"><Lock size={14} /> Research & recommendations</span>
-            <p className="mt-3 text-sm leading-relaxed text-muted">TradingWave does not publish buy/sell calls, price targets or daily outlooks. Research of that kind will appear here only from SEBI-registered Research Analysts, clearly labelled with their registration details.</p>
-          </motion.div>
+          </div>
+          <div className="rounded-md border border-dashed border-line px-4 py-3.5">
+            <h3 className="text-[13px] font-semibold">Research and recommendations</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">TradingWave does not publish buy or sell calls, price targets or daily outlooks. If research appears here, it will come from SEBI-registered research analysts and carry their registration details.</p>
+          </div>
         </div>
       </div>
     </Section>
@@ -86,58 +82,65 @@ export function Insights() {
 }
 
 /* ---------------------------------------------------------------- Platform intro */
+const TOOLS: { href: string; name: string; what: string; status: string }[] = [
+  { href: "/platform/strategy-builder", name: "Strategy builder", what: "Entry and exit rules as blocks, plain English or JSON. Each save is a new version that a validator checks before it can run.", status: "Available" },
+  { href: "/platform/ai-strategy", name: "WaveAI drafts", what: "Describe an idea; WaveAI writes the rules, lists its assumptions and waits for you to confirm. It cannot place orders.", status: "Available" },
+  { href: "/platform/backtesting", name: "Backtesting", what: "Replays a strategy version bar by bar on real historical data, with brokerage, STT, GST, stamp duty and slippage. Same inputs, same result.", status: "Available" },
+  { href: "/platform/paper-trading", name: "Paper trading", what: "Run a strategy in a virtual account at delayed market prices and track orders, positions and P&L. Nothing is sent to a broker.", status: "Available" },
+  { href: "/platform/brokers", name: "Broker link", what: "Connect Angel One SmartAPI to view funds, positions, holdings and order history next to your strategies.", status: "Read-only" },
+  { href: "/platform/risk-management", name: "Risk controls", what: "Stops, targets and trailing exits in every strategy, risk-based sizing, TOTP sign-in and a hash-chained audit log.", status: "Available" },
+];
+
 export function PlatformIntro() {
-  const reduce = useReducedMotion();
   return (
     <Section id="platform">
-      <SectionHead eyebrow="Introducing TradingWave" title="From Market Intelligence to Intelligent Automation."
-        sub="TradingWave brings market analysis, algorithmic strategy creation, backtesting and automated trading technology together in one powerful ecosystem."
-        action={<Link href="/platform" className="btn-ghost h-10 shrink-0">Explore the platform <ArrowRight size={14} /></Link>} />
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {PLATFORM_LINKS.map((f, i) => (
-          <motion.div key={f.href} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, ease: EASE, delay: (i % 3) * 0.08 }}>
-            <Link href={f.href} className="card-premium hoverable group flex h-full flex-col p-6">
-              <div className="flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-gradient-to-br from-raised to-surface text-accent transition group-hover:border-accent/50 group-hover:shadow-glow"><f.icon size={19} /></span>
-                <span className="num text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
-              </div>
-              <h3 className="mt-8 text-lg font-semibold tracking-tight">{f.label}</h3>
-              <p className="mt-1.5 text-sm text-muted">{f.desc}</p>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent">Learn more <ArrowRight size={14} className="transition group-hover:translate-x-1" /></span>
-            </Link>
-          </motion.div>
-        ))}
+      <SectionHead eyebrow="Platform" title="Write a rule, test it, then practise it"
+        sub="The tools behind the market pages. Live order placement stays switched off until the SEBI retail-algo review, exchange approval and broker empanelment are complete."
+        action={<Link href="/platform" className="btn-ghost h-9 shrink-0">Platform overview <ArrowRight size={14} /></Link>} />
+      <div className="mt-8 overflow-hidden rounded-md border border-line bg-surface">
+        <ul className="divide-y divide-line">
+          {TOOLS.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="group grid gap-1 px-4 py-3.5 hover:bg-raised md:grid-cols-[13rem_1fr_7rem_1rem] md:items-baseline md:gap-6">
+                <span className="font-medium group-hover:text-accent">{t.name}</span>
+                <span className="text-sm leading-relaxed text-muted">{t.what}</span>
+                <span className="text-[12px] text-subtle md:text-right">{t.status}</span>
+                <ArrowRight size={14} className="hidden self-center text-subtle group-hover:text-accent md:block" />
+              </Link>
+            </li>
+          ))}
+          <li className="grid gap-1 px-4 py-3.5 md:grid-cols-[13rem_1fr_7rem_1rem] md:items-baseline md:gap-6">
+            <span className="font-medium">Live order placement</span>
+            <span className="text-sm leading-relaxed text-muted">No API route places orders today. It will be enabled only after regulatory and broker approval.</span>
+            <span className="text-[12px] text-warn md:text-right">Locked</span>
+            <span />
+          </li>
+        </ul>
       </div>
     </Section>
   );
 }
 
-/* ---------------------------------------------------------------- Why */
-const WHY = [
-  { icon: Cpu, t: "Advanced Trading Technology", d: "A scheduled data pipeline with per-instrument source failover, live crypto streams, exchange-session awareness and a freshness label on every number." },
-  { icon: Workflow, t: "Intelligent Strategy Automation", d: "Strategies built visually, in plain English or in code compile to one versioned, validated rule format." },
-  { icon: Microscope, t: "Transparent Backtesting", d: "Deterministic runs with a result hash, Indian charge models and slippage, plus the full trade ledger." },
-  { icon: ShieldCheck, t: "Risk-First Architecture", d: "Stop, target and trailing rules per strategy; live order placement stays locked until regulatory and broker approval." },
-  { icon: Globe2, t: "Multi-Market Vision", d: "India first — NIFTY, SENSEX and every NIFTY 50 stock — with global indices, futures, forex and crypto, each from a named source with an automatic failover chain." },
-  { icon: Eye, t: "Secure Account Management", d: "TOTP two-factor sign-in, role-based access, encrypted broker credentials and a hash-chained audit log." },
+/* ---------------------------------------------------------------- How it is built */
+const WHY: [string, string][] = [
+  ["Data with provenance", "A scheduled pipeline fetches each instrument through a chain of free sources and records which one answered. Every price shows its source, status and update time."],
+  ["Reproducible tests", "Backtests store their inputs and a result hash, and indicators are tested to use only bars up to their own. Indian charge schedules are versioned."],
+  ["Account security", "TOTP two-factor sign-in, role-based access, broker credentials encrypted with AES-256-GCM, and an append-only audit log."],
 ];
 
 export function WhyTradingWave() {
-  const reduce = useReducedMotion();
   return (
-    <Section id="why" className="bg-gradient-to-b from-transparent via-surface/30 to-transparent">
-      <SectionHead eyebrow="Why TradingWave" title="Built like infrastructure. Designed for traders." align="center" />
-      <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line/60 bg-line/50 sm:grid-cols-2 lg:grid-cols-3">
-        {WHY.map((w, i) => (
-          <motion.div key={w.t} initial={reduce ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.8, delay: i * 0.06 }}
-            className="group relative bg-bg p-7 transition hover:bg-surface/80">
-            <w.icon size={22} className="text-accent transition duration-500 group-hover:scale-110" />
-            <h3 className="mt-6 text-base font-semibold tracking-tight">{w.t}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{w.d}</p>
-          </motion.div>
+    <Section id="why">
+      <SectionHead eyebrow="How it is built" title="Checks you can verify" />
+      <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
+        {WHY.map(([t, d]) => (
+          <div key={t} className="bg-surface p-5">
+            <h3 className="text-[15px] font-semibold">{t}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{d}</p>
+          </div>
         ))}
       </div>
-      <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-subtle"><GitBranch size={12} /> Each claim maps to a shipped, tested module. Backtests and paper trading are simulations and do not guarantee future results.</p>
+      <p className="mt-4 text-[13px] text-subtle">Backtests and paper trading are simulations and do not guarantee future results. <Link href="/data-sources" className="text-accent hover:underline">See every data source and its current status</Link>.</p>
     </Section>
   );
 }
@@ -145,17 +148,16 @@ export function WhyTradingWave() {
 /* ---------------------------------------------------------------- CTA */
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden border-t border-line/50 py-24 md:py-32">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_100%,rgb(var(--accent)/0.10),transparent_70%),radial-gradient(40%_50%_at_20%_0%,rgb(var(--accent-2)/0.06),transparent_70%)]" aria-hidden />
-      <div className="grid-bg absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_60%,black,transparent)]" aria-hidden />
-      <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
-        <motion.h2 {...reveal} className="font-display text-[clamp(2.6rem,6vw,4.8rem)] leading-[1]">Your trading journey <em className="text-gradient-accent pr-[0.06em]">starts here.</em></motion.h2>
-        <motion.p {...reveal} className="mx-auto mt-6 max-w-2xl text-base text-muted md:text-lg">Explore the markets, build your strategies and experience a smarter approach to systematic trading.</motion.p>
-        <motion.div {...reveal} className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/signup" className="btn-primary h-12 px-7 text-[15px]">Create Free Account <ArrowRight size={16} /></Link>
-          <Link href="/login" className="btn-ghost h-12 px-7 text-[15px]">Sign In</Link>
-        </motion.div>
-        <p className="mt-6 text-xs text-subtle">Free plan, no card required · TOTP two-factor available · Works on mobile</p>
+    <section className="border-t border-line bg-surface">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-8">
+        <div>
+          <h2 className="text-xl font-semibold tracking-[-0.015em]">Start with a free account</h2>
+          <p className="mt-1 text-sm text-muted">Market pages, the backtest lab, paper trading and WaveAI. No card required; two-factor sign-in available.</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2.5">
+          <Link href="/signup" className="btn-primary h-10 px-4">Create a free account <ArrowRight size={15} /></Link>
+          <Link href="/pricing" className="btn-ghost h-10 px-4">See pricing</Link>
+        </div>
       </div>
     </section>
   );

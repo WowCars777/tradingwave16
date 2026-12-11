@@ -18,23 +18,22 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Tabs label="Billing interval" value={interval} onChange={setInterval}
-          items={[{ id: "month", label: "Monthly" }, { id: "year", label: <>Yearly <span className="text-[10px] text-accent">2 months free</span></> }]} />
+          items={[{ id: "month", label: "Monthly" }, { id: "year", label: <>Yearly <span className="text-[12px] text-subtle">2 months free</span></> }]} />
         {!compact && <Tabs label="Currency" value={currency} onChange={setCurrency} items={[{ id: "INR", label: "₹ INR" }, { id: "USD", label: "$ USD" }]} />}
       </div>
-      <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((p) => {
           const amount = price(p, interval, currency);
           const monthly = interval === "year" ? perMonth(amount) : amount;
           const hot = p.code === "pro";
           return (
-            <div key={p.code} className={cn("relative flex flex-col rounded-2xl border bg-surface p-6", hot ? "border-accent/60 shadow-glow" : "border-line")}>
-              {hot && <span className="absolute -top-2.5 left-6 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-bg">Recommended</span>}
-              <div className="text-sm font-semibold">{p.name}</div>
+            <div key={p.code} className={cn("relative flex flex-col bg-surface p-5", hot && "shadow-[inset_0_2px_0_rgb(var(--accent))]")}>
+              <div className="flex items-baseline justify-between gap-2"><div className="text-[15px] font-semibold">{p.name}</div>{hot && <span className="text-[12px] text-accent">Most chosen plan</span>}</div>
               <p className="mt-1 min-h-[40px] text-sm text-muted">{p.tagline}</p>
               <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="num text-3xl font-semibold tracking-tight">{money(monthly, currency)}</span>
+                <span className="num text-[1.75rem] font-semibold tracking-[-0.015em]">{money(monthly, currency)}</span>
                 <span className="text-sm text-muted">/ month</span>
               </div>
               <div className="mt-1 min-h-[32px] text-xs text-subtle">
@@ -43,7 +42,7 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
                   {currency === "INR" ? <> · {money(withGst(amount), "INR", 2)} incl. 18% GST</> : " · no GST outside India"}
                 </>}
               </div>
-              <ul className="mt-5 space-y-2 border-t border-line/60 pt-5 text-sm">
+              <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
                 {FEATURE_ORDER.map((f) => (
                   <li key={f} className="flex items-baseline justify-between gap-3">
                     <span className="text-muted">{FEATURE_LABELS[f]}</span><span className="num font-medium">{limitText(p.limits[f])}</span>
@@ -52,7 +51,7 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
               </ul>
               {!compact && (
                 <ul className="mt-5 flex-1 space-y-2 text-sm">
-                  {p.highlights.map((h) => <li key={h} className="flex gap-2"><Check size={14} className="mt-0.5 shrink-0 text-accent" />{h}</li>)}
+                  {p.highlights.map((h) => <li key={h} className="flex gap-2"><Check size={14} className="mt-0.5 shrink-0 text-muted" />{h}</li>)}
                 </ul>
               )}
               {compact && <div className="flex-1" />}

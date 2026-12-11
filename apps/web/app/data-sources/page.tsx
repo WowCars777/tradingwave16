@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Data sources & status", description:
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Transparency" title="Data sources & status." sub="Where every number on TradingWave comes from, what happens when a source fails, how fresh it is right now — and what we cannot show for free." />
+      <PageHero eyebrow="Transparency" title="Data sources and status" sub="Where every number on TradingWave comes from, what happens when a source fails, how fresh it is right now, and what we cannot show for free." />
       <Block title="Live health"><DataSourcesStatus /></Block>
       <Block title="What the labels mean">
         <div className="grid gap-3 text-sm text-muted md:grid-cols-2 lg:grid-cols-3">

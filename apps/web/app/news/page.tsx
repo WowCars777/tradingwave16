@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Market News", description: "Indian a
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Market news" title="Stay Ahead of the Markets." sub="Headlines from Indian and global business publishers, merged and deduplicated every few minutes. We show the headline, publisher and time, and link to the original — articles are never republished." />
+      <PageHero eyebrow="Market news" title="Market news" sub="Headlines from Indian and global business publishers, merged and deduplicated every few minutes. We show the headline, publisher and time and link to the original. Articles are not republished." />
       <Block title="Latest headlines" sub="Filters: India, Global, Stocks, Commodities, Forex, Crypto, Economy, Corporate. Categories are assigned from each headline's words.">
         <NewsGrid limit={60} />
       </Block>

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { AlertTriangle, Sparkles, Wand2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { api, errMsg, type AiDraft, type StrategyDSL } from "@/lib/api";
 import { ErrorBox } from "@/components/ui";
 import { EngineBadge } from "@/components/ProviderChain";
@@ -26,7 +26,7 @@ export function AiTab({ onApply }: { onApply: (dsl: StrategyDSL) => void }) {
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <section className="panel p-5">
-        <h3 className="flex items-center gap-2 text-sm font-semibold"><Sparkles size={15} className="text-accent" /> Describe your strategy</h3>
+        <h3 className="text-sm font-semibold">Describe your strategy</h3>
         <p className="mt-1 text-xs text-muted">WaveAI drafts rules from plain English. You review everything before it is saved. Not investment advice.</p>
         <label htmlFor="ai-prompt" className="sr-only">Strategy description</label>
         <textarea id="ai-prompt" rows={6} className="input mt-4 resize-y leading-relaxed" placeholder="e.g. Buy TCS on 15 minute candles when…"
@@ -35,7 +35,7 @@ export function AiTab({ onApply }: { onApply: (dsl: StrategyDSL) => void }) {
           {examples.map((x) => <button key={x} className="chip max-w-full truncate text-left hover:border-accent/50 hover:text-fg" onClick={() => setPrompt(x)} title={x}>{x.slice(0, 48)}…</button>)}
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <button className="btn-primary" onClick={run} disabled={busy || !prompt.trim()}><Wand2 size={15} />{busy ? "Drafting…" : "Draft strategy"}</button>
+          <button className="btn-primary" onClick={run} disabled={busy || !prompt.trim()}>{busy ? "Drafting…" : "Draft strategy"}</button>
           <span className="text-[11px] text-subtle">⌘/Ctrl + Enter</span>
         </div>
         {err && <div className="mt-4"><ErrorBox message={err} /></div>}

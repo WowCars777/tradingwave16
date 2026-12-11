@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowRight, FlaskConical, Plus, Sparkles, Wallet, Workflow } from "lucide-react";
+import { ArrowRight, FlaskConical, MessageSquareText, Plus, Wallet, Workflow } from "lucide-react";
 import { api, type Backtest, type PaperAccount, type PaperPnl } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/useAsync";
@@ -30,7 +30,7 @@ export default function Dashboard() {
       <PageHeader eyebrow="Dashboard" title={`${greeting}${user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}`}
         subtitle="Your research desk at a glance — strategies, recent backtests and paper performance."
         actions={<>
-          <Link href="/app/waveai" className="btn-ghost"><Sparkles size={15} /> Ask WaveAI</Link>
+          <Link href="/app/waveai" className="btn-ghost"><MessageSquareText size={15} /> Ask WaveAI</Link>
           <Link href="/app/strategies/edit" className="btn-primary"><Plus size={15} /> New strategy</Link>
         </>} />
 

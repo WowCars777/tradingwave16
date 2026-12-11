@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Markets", description: "Global marke
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Markets" title="The global market dashboard." sub="NIFTY 50, SENSEX, sector indices, global indices, commodity futures, forex and crypto with exchange sessions in local time. Every value is real and labelled LIVE, DELAYED, MARKET CLOSED or STALE — nothing is simulated." />
+      <PageHero eyebrow="Markets" title="Indian and global markets" sub="NIFTY 50, SENSEX, sector indices, global indices, commodity futures, forex and crypto, with exchange sessions in local time. Each value is labelled Live, Delayed, Market closed or Stale. Nothing is simulated." />
       <MarketBoard ticker chart={{ defaultId: "NIFTY50", title: "Markets in Motion" }} overview={{ title: "Global market overview" }} movers={{}} sessions={{ title: "Exchange sessions now" }} news={{ limit: 6, title: "Latest headlines" }} calendar />
     </PageShell>
   );

@@ -17,7 +17,7 @@ const PRINCIPLES = [
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="About TradingWave" title="Trade Smarter. Automate Better." sub="TradingWave is a market-intelligence portal and an algorithmic-trading platform in one: follow global markets with honestly labelled data, then turn ideas into rules, test them and rehearse them — with risk built in." />
+      <PageHero eyebrow="About TradingWave" title="Market data, backtesting and paper trading in one account" sub="TradingWave shows Indian and global market data with the source and status of every number. The same account lets you write trading rules, backtest them on real bars and run them with paper money before any capital is involved." />
       <Block eyebrow="Our principles" title="What we will and will not do">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map(([t, d], i) => <div key={t} className="card-premium p-6"><span className="num text-xs text-accent">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-4 font-semibold tracking-tight">{t}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{d}</p></div>)}

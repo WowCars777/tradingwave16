@@ -24,8 +24,8 @@ const TickerItem = memo(function TickerItem({ id }: { id: string }) {
   const up = (q?.change ?? 0) > 0, down = (q?.change ?? 0) < 0;
   const has = q && q.price !== null;
   return (
-    <li className="flex shrink-0 items-center gap-2.5 px-5 py-2.5" title={q ? `${q.name} · ${q.source ?? "source unavailable"}${q.market ? ` · ${STATE_LABEL[q.market.state] ?? q.market.state}` : ""}` : undefined}>
-      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{q?.short ?? FALLBACK_NAMES[id] ?? id}</span>
+    <li className="flex shrink-0 items-center gap-2 px-4 py-2" title={q ? `${q.name} · ${q.source ?? "source unavailable"}${q.market ? ` · ${STATE_LABEL[q.market.state] ?? q.market.state}` : ""}` : undefined}>
+      <span className="text-[12px] font-medium text-muted">{q?.short ?? FALLBACK_NAMES[id] ?? id}</span>
       {has ? (
         <>
           <FlashNumber value={q.price} text={fmtPrice(q.price, q.decimals)} className="text-[13px] font-medium text-fg" />
@@ -38,7 +38,7 @@ const TickerItem = memo(function TickerItem({ id }: { id: string }) {
       ) : (
         <span className="text-[11px] text-subtle">{q ? "unavailable" : "—"}</span>
       )}
-      {q?.market && q.market.state !== "open" && has && <span className="text-[10px] uppercase tracking-wider text-subtle">{STATE_LABEL[q.market.state] ?? q.market.state}</span>}
+      {q?.market && q.market.state !== "open" && has && <span className="text-[11px] text-subtle">{STATE_LABEL[q.market.state] ?? q.market.state}</span>}
     </li>
   );
 });
@@ -48,8 +48,8 @@ function Strip({ hidden }: { hidden?: boolean }) {
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {TICKER_GROUPS.map((g) => (
         <li key={g.label} className="flex items-center">
-          <span className="ml-3 rounded-md border border-line/70 bg-raised/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">{g.label}</span>
-          <ul className="flex items-center divide-x divide-line/50">{g.ids.map((id) => <TickerItem key={id} id={id} />)}</ul>
+          <span className="ml-4 text-[12px] font-semibold text-fg">{g.label}</span>
+          <ul className="flex items-center divide-x divide-line">{g.ids.map((id) => <TickerItem key={id} id={id} />)}</ul>
         </li>
       ))}
     </ul>
@@ -60,7 +60,7 @@ export function MarketTicker() {
   useMarketSubscription(ALL);
   const dur = useMemo(() => `${ALL.length * 5.5}s`, []);
   return (
-    <section aria-label="Market ticker" className="relative border-y border-line/60 bg-surface/70 backdrop-blur">
+    <section aria-label="Market ticker" className="relative border-b border-line bg-surface">
       <div className="marquee-mask overflow-hidden motion-reduce:overflow-x-auto">
         <div className="marquee-track flex w-max animate-marquee" style={{ ["--marquee-duration" as string]: dur }}>
           <Strip />
@@ -89,7 +89,6 @@ export function TickerLegend() {
         </span>
       ))}
       <Link href="/data-sources" className="underline decoration-line underline-offset-2 hover:text-fg">Data sources &amp; status</Link>
-      <span>Hover to pause.</span>
     </div>
   );
 }

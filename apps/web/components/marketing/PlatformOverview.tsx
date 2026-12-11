@@ -1,184 +1,149 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowRight, Blocks, Bot, BrainCircuit, CandlestickChart, FlaskConical, Gauge, LineChart, Lock, PlugZap,
-  Rocket, ScanSearch, ShieldCheck, SlidersHorizontal, Sparkles, TerminalSquare, Wallet,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MarketsInMotion } from "@/components/market/MarketsInMotion";
 import { SiteFooter, SiteHeader } from "@/components/marketing/SiteChrome";
 import { PricingPlans } from "@/components/marketing/PricingPlans";
 
-const fade = { initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } as const;
-
-const flow = [
-  { k: "Create", icon: Blocks, t: "Visual blocks, plain English or JSON DSL — one strategy model." },
-  { k: "Backtest", icon: FlaskConical, t: "Deterministic engine with Indian charges, slippage and sessions." },
-  { k: "Analyze", icon: LineChart, t: "CAGR, Sharpe, Sortino, drawdown, expectancy, trade ledger." },
-  { k: "Paper trade", icon: Wallet, t: "Virtual capital, bar-by-bar fills, positions and P&L." },
-  { k: "Connect broker", icon: PlugZap, t: "Angel One SmartAPI links read-only today; more brokers after review." },
-  { k: "Deploy", icon: Rocket, t: "Exchange-tagged algos with pre-trade risk checks (planned, after approval)." },
-  { k: "Monitor", icon: Gauge, t: "Immutable audit trail today; live OMS and kill switch with live execution." },
-  { k: "Optimize", icon: SlidersHorizontal, t: "Iterate parameters, compare versions, re-validate." },
+type Stage = { k: string; t: string; state: "available" | "read-only" | "planned" };
+const flow: Stage[] = [
+  { k: "Create", t: "Write rules as blocks, in plain English or as JSON. All three produce the same versioned strategy.", state: "available" },
+  { k: "Backtest", t: "Replay the strategy bar by bar with Indian charges, slippage and session times.", state: "available" },
+  { k: "Analyse", t: "CAGR, Sharpe, Sortino, drawdown, expectancy and the full trade ledger.", state: "available" },
+  { k: "Paper trade", t: "Virtual capital, bar-by-bar fills, positions and P&L.", state: "available" },
+  { k: "Connect a broker", t: "Angel One SmartAPI, read-only: funds, positions, holdings and order history.", state: "read-only" },
+  { k: "Deploy", t: "Exchange-tagged algos with pre-trade risk checks, after regulatory approval.", state: "planned" },
+  { k: "Monitor", t: "Audit trail today; live order management and kill switch arrive with live execution.", state: "planned" },
+  { k: "Iterate", t: "Change parameters, compare versions and re-validate.", state: "available" },
 ];
 
-const modules = [
-  { icon: Blocks, t: "Visual Strategy Builder", d: "Drag condition blocks, nest AND/OR groups, set stop-loss, target, trailing and partial booking — compiles to a versioned DSL." },
-  { icon: Sparkles, t: "AI Strategy Drafting", d: "Describe an idea in plain English. WaveAI drafts rules, flags what's missing, and never places a trade on its own." },
-  { icon: FlaskConical, t: "Backtesting Engine", d: "Reproducible runs with a result hash, STT/GST/stamp-duty models for intraday, delivery and F&O." },
-  { icon: Wallet, t: "Paper Trading", d: "Rehearse deployments with virtual capital before a single rupee is at risk." },
-  { icon: CandlestickChart, t: "Trading Terminal", d: "Watchlists and candlestick charts for NIFTY, SENSEX, all NIFTY 50 stocks, global indices, futures, FX and live crypto — real candles from named sources." },
-  { icon: ShieldCheck, t: "Risk & Audit", d: "Hash-chained audit log, MFA, role-based access and per-strategy risk limits." },
+const modules: [string, string, string][] = [
+  ["Strategy builder", "Condition blocks with AND/OR groups, stop-loss, target, trailing stop and partial booking. Compiles to a versioned DSL.", "/platform/strategy-builder"],
+  ["WaveAI drafts", "Describe an idea; WaveAI drafts the rules, lists what is missing and waits for you to confirm. It cannot place a trade.", "/platform/ai-strategy"],
+  ["Backtesting", "Reproducible runs with a result hash. STT, GST and stamp-duty schedules for intraday, delivery and F&O.", "/platform/backtesting"],
+  ["Paper trading", "Run a strategy version with virtual capital before any money is at risk.", "/platform/paper-trading"],
+  ["Terminal", "Watchlists and candlestick charts for NIFTY, SENSEX, all NIFTY 50 stocks, global indices, futures, FX and live crypto.", "/app/terminal"],
+  ["Risk and audit", "Per-strategy exits and sizing, TOTP two-factor, role-based access and a hash-chained audit log.", "/platform/risk-management"],
 ];
 
-const markets = [
-  { n: "NSE Equity", s: "India", india: true }, { n: "NSE F&O", s: "India", india: true }, { n: "BSE", s: "India", india: true },
-  { n: "MCX Commodities", s: "India", india: true }, { n: "Currency derivatives", s: "permitted ETCD", india: true },
-  { n: "US equities", s: "coming", india: false }, { n: "EU & Asia", s: "coming", india: false }, { n: "Crypto / FX", s: "per jurisdiction", india: false },
+const markets: [string, string][] = [
+  ["NSE equity", "India"], ["NSE F&O", "India"], ["BSE", "India"], ["MCX commodities", "India"], ["Currency derivatives", "India, permitted ETCD pairs"],
+  ["US equities", "Later"], ["Europe and Asia", "Later"], ["Crypto and FX", "Per jurisdiction"],
 ];
 
+const STATE: Record<Stage["state"], { label: string; cls: string }> = {
+  available: { label: "Available", cls: "text-muted" },
+  "read-only": { label: "Read-only", cls: "text-muted" },
+  planned: { label: "After approval", cls: "text-warn" },
+};
+
+function Head({ label, title, sub, action }: { label: string; title: string; sub?: string; action?: React.ReactNode }) {
+  return (
+    <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="max-w-2xl">
+        <div className="text-[13px] text-subtle">{label}</div>
+        <h2 className="mt-1 text-[1.375rem] font-semibold tracking-[-0.015em] md:text-[1.625rem]">{title}</h2>
+        {sub && <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{sub}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
 
 export function PlatformOverview() {
   return (
     <>
       <SiteHeader />
       <main id="main">
-        {/* HERO */}
-        <section className="relative overflow-hidden">
-          <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_30%,black,transparent)]" aria-hidden />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-24">
-            <div>
-              <motion.div {...fade} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" /> The TradingWave platform · India-first algorithmic trading
-              </motion.div>
-              <motion.h1 {...fade} transition={{ ...fade.transition, delay: 0.05 }}
-                className="mt-6 font-display text-[46px] leading-[1] sm:text-6xl lg:text-[76px]">
-                Trade smarter.<br />
-                <em className="text-gradient-accent pr-[0.06em]">Automate better.</em>
-              </motion.h1>
-              <motion.p {...fade} transition={{ ...fade.transition, delay: 0.1 }} className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-                Build rules-based strategies visually, in plain English or in code. Backtest them with real Indian charges, rehearse in paper trading,
-                and graduate to broker execution when regulation allows.
-              </motion.p>
-              <motion.div {...fade} transition={{ ...fade.transition, delay: 0.15 }} className="mt-8 flex flex-wrap gap-3">
-                <Link href="/signup" className="btn-primary h-11 px-5">Start building <ArrowRight size={16} /></Link>
-                <Link href="/platform#flow" className="btn-ghost h-11 px-5">See the workflow</Link>
-              </motion.div>
-              <motion.dl {...fade} transition={{ ...fade.transition, delay: 0.2 }} className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line/60 pt-6">
-                {[["8", "pipeline stages, create → optimize"], ["SHA-256", "hash on every backtest result"], ["Locked", "live orders until regulatory approval"]].map(([v, l]) => (
-                  <div key={l}><dt className="sr-only">{l}</dt><dd className="num text-xl font-semibold">{v}</dd><div className="mt-1 text-xs text-muted">{l}</div></div>
+        <section className="border-b border-line">
+          <div className="mx-auto grid max-w-[1440px] items-start gap-10 px-5 pb-12 pt-10 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-14">
+            <div className="max-w-xl">
+              <div className="text-[13px] text-subtle">Platform</div>
+              <h1 className="mt-2 text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.022em] md:text-[2.375rem]">Build a rule, backtest it on Indian charges, then paper trade it</h1>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                Strategies are written visually, in plain English or in JSON, and saved as versions. Each version can be backtested and run in a paper account. Broker execution stays off until regulation allows it.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <Link href="/signup" className="btn-primary h-10 px-4">Create a free account <ArrowRight size={15} /></Link>
+                <Link href="/app/backtest" className="btn-ghost h-10 px-4">Try the backtest lab</Link>
+              </div>
+              <dl className="mt-8 border-t border-line text-[13px]">
+                {[["Stages", "8, from create to iterate"], ["Backtest results", "SHA-256 hash on every run"], ["Live orders", "Locked until regulatory approval"]].map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-3 border-b border-line py-2.5"><dt className="font-medium">{k}</dt><dd className="text-muted">{v}</dd></div>
                 ))}
-              </motion.dl>
+              </dl>
             </div>
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-              <MarketsInMotion defaultId="BTCUSD" height={380} />
-            </motion.div>
+            <MarketsInMotion defaultId="BTCUSD" height={360} />
           </div>
         </section>
 
-        {/* FLOW */}
-        <section id="flow" className="scroll-mt-20 border-t border-line/60 py-20 md:py-28">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <motion.div {...fade} className="max-w-2xl">
-              <div className="label">The pipeline</div>
-              <h2 className="mt-3 font-display text-4xl md:text-5xl">From idea to execution, one disciplined path.</h2>
-              <p className="mt-4 text-muted">Every strategy moves through the same gates. Nothing reaches a broker without being backtested and rehearsed first.</p>
-            </motion.div>
-            <ol className="relative mt-14 grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/70 sm:grid-cols-2 lg:grid-cols-4">
+        <section id="flow" className="scroll-mt-20 border-b border-line py-12 md:py-16">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
+            <Head label="Workflow" title="Every strategy goes through the same stages"
+              sub="Nothing reaches a broker without being backtested and run in paper trading first." />
+            <ol className="mt-8 overflow-hidden rounded-md border border-line bg-surface">
               {flow.map((s, i) => (
-                <motion.li key={s.k} {...fade} transition={{ ...fade.transition, delay: i * 0.04 }} className="group relative bg-surface p-6 transition hover:bg-raised">
-                  <div className="flex items-center justify-between">
-                    <span className="num text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
-                    <s.icon size={18} className="text-accent" aria-hidden />
-                  </div>
-                  <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.12em]">{s.k}</h3>
-                  <p className="mt-2 text-sm text-muted">{s.t}</p>
-                  {i >= 4 && i <= 5 && <span className="mt-3 inline-flex items-center gap-1 text-[11px] text-warn"><Lock size={11} /> Regulatory gate</span>}
-                </motion.li>
+                <li key={s.k} className="grid gap-1 border-t border-line px-4 py-3 first:border-t-0 md:grid-cols-[2.5rem_12rem_1fr_8rem] md:items-baseline md:gap-4">
+                  <span className="num text-[13px] text-subtle">{i + 1}</span>
+                  <span className="font-medium">{s.k}</span>
+                  <span className="text-sm text-muted">{s.t}</span>
+                  <span className={`text-[12px] md:text-right ${STATE[s.state].cls}`}>{STATE[s.state].label}</span>
+                </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* MODULES */}
-        <section id="modules" className="scroll-mt-20 border-t border-line/60 py-20 md:py-28">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <motion.div {...fade} className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <div className="label">Modules</div>
-                <h2 className="mt-3 font-display text-4xl md:text-5xl">An institutional stack, sized for one trader.</h2>
-              </div>
-              <Link href="/platform/strategy-builder" className="btn-ghost self-start md:self-auto">Feature details <ArrowRight size={14} /></Link>
-            </motion.div>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {modules.map((m, i) => (
-                <motion.article key={m.t} {...fade} transition={{ ...fade.transition, delay: i * 0.05 }} className="panel group p-6 transition hover:border-accent/50">
-                  <div className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-raised text-accent"><m.icon size={18} /></div>
-                  <h3 className="mt-5 font-semibold tracking-tight">{m.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{m.d}</p>
-                </motion.article>
+        <section id="modules" className="scroll-mt-20 border-b border-line py-12 md:py-16">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
+            <Head label="Modules" title="What is in the platform" />
+            <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {modules.map(([t, d, href]) => (
+                <Link key={t} href={href} className="group bg-surface p-5 hover:bg-raised">
+                  <h3 className="font-semibold group-hover:text-accent">{t}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{d}</p>
+                </Link>
               ))}
             </div>
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {[[BrainCircuit, "WaveAI", "Explains metrics and drafts rules. Not investment advice."], [TerminalSquare, "Strategy DSL v1", "Versioned JSON — diffable, portable, auditable."], [ScanSearch, "Indicator library", "EMA, SMA, RSI, MACD, Bollinger, ATR, VWAP, Supertrend and more."]].map(([I, t, d]) => {
-                const Icon = I as typeof Bot;
-                return (
-                  <div key={t as string} className="flex items-start gap-3 rounded-2xl border border-line/60 p-5">
-                    <Icon size={18} className="mt-0.5 text-accent2" />
-                    <div><div className="text-sm font-medium">{t as string}</div><div className="mt-1 text-sm text-muted">{d as string}</div></div>
-                  </div>
-                );
-              })}
-            </div>
+            <p className="mt-4 text-[13px] text-subtle">Indicators: EMA, SMA, RSI, MACD, Bollinger Bands, ATR, VWAP, Supertrend and more. Strategy DSL v1 is versioned JSON, so every backtest traces to the exact rules it ran. WaveAI output is not investment advice.</p>
           </div>
         </section>
 
-        {/* MARKETS */}
-        <section id="markets" className="scroll-mt-20 border-t border-line/60 py-20 md:py-28">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.3fr]">
-            <motion.div {...fade}>
-              <div className="label">Markets</div>
-              <h2 className="mt-3 font-display text-4xl md:text-5xl">India first. The world next.</h2>
-              <p className="mt-4 text-muted">Jurisdiction, currency, trading calendar, charges and eligibility are data-driven — new markets are added per jurisdiction after legal review.</p>
-            </motion.div>
-            <motion.ul {...fade} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {markets.map((m) => (
-                <li key={m.n} className={`flex items-center justify-between rounded-xl border px-4 py-3 ${m.india ? "border-line bg-surface" : "border-dashed border-line/70 text-muted"}`}>
-                  <span className="text-sm font-medium">{m.n}</span>
-                  <span className={`text-[11px] uppercase tracking-wider ${m.india ? "text-accent" : "text-subtle"}`}>{m.india ? "India" : m.s}</span>
-                </li>
-              ))}
-            </motion.ul>
+        <section id="markets" className="scroll-mt-20 border-b border-line py-12 md:py-16">
+          <div className="mx-auto grid max-w-[1440px] gap-8 px-5 md:px-8 lg:grid-cols-[1fr_1.3fr]">
+            <Head label="Markets" title="Indian markets first"
+              sub="Jurisdiction, currency, trading calendar, charges and eligibility are configured per market. New markets are added after legal review." />
+            <table className="w-full self-start overflow-hidden rounded-md border border-line bg-surface text-sm">
+              <thead><tr className="border-b border-line text-left text-[12px] text-subtle"><th className="px-4 py-2 font-normal">Market</th><th className="px-4 py-2 font-normal">Coverage</th></tr></thead>
+              <tbody>
+                {markets.map(([n, s]) => (
+                  <tr key={n} className="border-t border-line first:border-t-0"><td className="px-4 py-2.5 font-medium">{n}</td><td className="px-4 py-2.5 text-muted">{s}</td></tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
-        {/* PRICING */}
-        <section id="pricing" className="scroll-mt-20 border-t border-line/60 py-20 md:py-28">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <motion.div {...fade} className="mx-auto max-w-2xl text-center">
-              <div className="label">Pricing</div>
-              <h2 className="mt-3 font-display text-4xl md:text-5xl">Start free. Upgrade when you outgrow it.</h2>
-              <p className="mt-4 text-muted">Prices in rupees before 18% GST. Pro and Elite include a 14-day free trial.</p>
-            </motion.div>
-            <div className="mt-10"><PricingPlans compact /></div>
-            <div className="mt-6 text-center"><Link href="/pricing" className="btn-ghost">Full pricing and billing FAQ <ArrowRight size={14} /></Link></div>
+        <section id="pricing" className="scroll-mt-20 border-b border-line py-12 md:py-16">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
+            <Head label="Pricing" title="Free to start" sub="Prices in rupees before 18% GST. Pro and Elite include a 14-day free trial."
+              action={<Link href="/pricing" className="btn-ghost h-9 shrink-0">Full pricing <ArrowRight size={14} /></Link>} />
+            <div className="mt-8"><PricingPlans compact /></div>
           </div>
         </section>
 
-        {/* COMPLIANCE */}
-        <section id="compliance" className="scroll-mt-20 border-t border-line/60 py-20">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <motion.div {...fade} className="glass flex flex-col gap-6 p-6 md:flex-row md:items-center md:p-8">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-warn/40 bg-warn/10 text-warn"><ShieldCheck size={22} /></div>
+        <section id="compliance" className="scroll-mt-20 py-12">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
+            <div className="flex flex-col gap-4 rounded-md border border-warn/40 p-5 md:flex-row md:items-center md:p-6">
               <div className="flex-1">
-                <h2 className="text-lg font-semibold">Live trading is subject to SEBI regulations and broker approval.</h2>
-                <p className="mt-1.5 text-sm text-muted">
-                  Broker connections and live deployment remain disabled until legal and compliance review under the SEBI retail algo framework, exchange procedures,
+                <h2 className="text-base font-semibold">Live trading is subject to SEBI regulations and broker approval</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  Broker order placement and live deployment stay disabled until legal and compliance review under the SEBI retail algo framework, exchange procedures,
                   RBI/FEMA, FIU-IND and DPDP is complete. Backtests and paper trading are simulations and do not guarantee future results. WaveAI output is not investment advice.
                 </p>
               </div>
-              <Link href="/signup" className="btn-ghost shrink-0">Get early access</Link>
-            </motion.div>
+              <Link href="/legal/regulatory" className="btn-ghost shrink-0">Regulatory disclosures</Link>
+            </div>
           </div>
         </section>
       </main>

@@ -21,9 +21,9 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: strin
   return (
     <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
-        {eyebrow && <div className="label mb-1.5">{eyebrow}</div>}
-        <h1 className="font-display text-[2rem] leading-[1.05] md:text-[2.5rem]">{title}</h1>
-        {subtitle && <p className="mt-1.5 max-w-2xl text-sm text-muted">{subtitle}</p>}
+        {eyebrow && <div className="mb-1 text-xs text-subtle">{eyebrow}</div>}
+        <h1 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.015em] md:text-[1.75rem]">{title}</h1>
+        {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -63,7 +63,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 export function Empty({ title, hint, action, icon }: { title: string; hint?: string; action?: React.ReactNode; icon?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line px-6 py-10 text-center">
-      <div className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-raised text-muted">{icon ?? <Inbox size={18} />}</div>
+      <div className="mb-3 grid h-9 w-9 place-items-center rounded-md border border-line text-muted">{icon ?? <Inbox size={18} />}</div>
       <div className="text-sm font-medium">{title}</div>
       {hint && <p className="mt-1 max-w-sm text-xs text-muted">{hint}</p>}
       {action && <div className="mt-4">{action}</div>}
@@ -73,7 +73,7 @@ export function Empty({ title, hint, action, icon }: { title: string; hint?: str
 
 export function Badge({ children, tone = "neutral", className }: { children: React.ReactNode; tone?: "neutral" | "accent" | "up" | "down" | "warn"; className?: string }) {
   const t = { neutral: "border-line text-muted", accent: "border-accent/40 text-accent bg-accent/10", up: "border-up/40 text-up bg-up/10", down: "border-down/40 text-down bg-down/10", warn: "border-warn/40 text-warn bg-warn/10" }[tone];
-  return <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium", t, className)}>{children}</span>;
+  return <span className={cn("inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 text-[11px] font-medium", t, className)}>{children}</span>;
 }
 
 export function Field({ label, htmlFor, hint, children }: { label: string; htmlFor?: string; hint?: string; children: React.ReactNode }) {
@@ -88,7 +88,7 @@ export function Field({ label, htmlFor, hint, children }: { label: string; htmlF
 
 export function Tabs<T extends string>({ value, onChange, items, label }: { value: T; onChange: (v: T) => void; items: { id: T; label: React.ReactNode }[]; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-xl border border-line bg-surface p-1"
+    <div role="tablist" aria-label={label} className="inline-flex rounded-md border border-line bg-surface p-0.5"
       onKeyDown={(e) => {
         const i = items.findIndex((x) => x.id === value);
         if (e.key === "ArrowRight") onChange(items[(i + 1) % items.length].id);
@@ -97,7 +97,7 @@ export function Tabs<T extends string>({ value, onChange, items, label }: { valu
       {items.map((it) => (
         <button key={it.id} role="tab" aria-selected={value === it.id} tabIndex={value === it.id ? 0 : -1}
           onClick={() => onChange(it.id)}
-          className={cn("rounded-lg px-3 py-1.5 text-sm transition", value === it.id ? "bg-raised font-medium text-fg shadow-sm" : "text-muted hover:text-fg")}>
+          className={cn("rounded-[4px] px-3 py-1.5 text-sm transition-colors", value === it.id ? "bg-raised font-medium text-fg" : "text-muted hover:text-fg")}>
           {it.label}
         </button>
       ))}
@@ -122,7 +122,7 @@ export function Modal({ open, onClose, title, children, footer, wide }: { open: 
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-bg/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div ref={ref} className={cn("panel relative max-h-[90vh] w-full overflow-y-auto p-6 shadow-glass", wide ? "max-w-3xl" : "max-w-md")}>
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="text-base font-semibold tracking-tight">{title}</h2>

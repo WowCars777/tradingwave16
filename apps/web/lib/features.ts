@@ -6,7 +6,7 @@ export interface Feature {
 
 export const FEATURES: Feature[] = [
   {
-    slug: "strategy-builder", title: "Visual Strategy Builder", eyebrow: "Create", status: "Available now",
+    slug: "strategy-builder", title: "Strategy builder", eyebrow: "Create", status: "Available now",
     lead: "Write trading rules as blocks, in plain English or as JSON — all three produce the same versioned strategy, checked by a validator before it can run.",
     appHref: "/app/strategies", appLabel: "Open Strategy Studio",
     shipped: [
@@ -19,7 +19,7 @@ export const FEATURES: Feature[] = [
     steps: ["Pick instruments and a timeframe", "Build entry and exit conditions", "Set stop, target, trailing and sizing", "Validate, then save a version"],
   },
   {
-    slug: "ai-strategy", title: "AI Strategy Creation with WaveAI", eyebrow: "Draft with AI", status: "Available now",
+    slug: "ai-strategy", title: "Draft strategies with WaveAI", eyebrow: "Draft with WaveAI", status: "Available now",
     lead: "Describe an idea in plain language. WaveAI drafts the rules, lists what is missing and the assumptions it made, and waits for you to confirm — it never places a trade.",
     appHref: "/app/waveai", appLabel: "Open WaveAI",
     shipped: [
@@ -33,7 +33,7 @@ export const FEATURES: Feature[] = [
     note: "WaveAI output is not investment advice.",
   },
   {
-    slug: "backtesting", title: "Advanced Backtesting", eyebrow: "Test", status: "Available now",
+    slug: "backtesting", title: "Backtesting", eyebrow: "Test", status: "Available now",
     lead: "A deterministic engine that replays your exact strategy version bar by bar, with Indian transaction charges and slippage, and gives the same result every time.",
     appHref: "/app/backtest", appLabel: "Run a backtest",
     shipped: [
@@ -58,7 +58,7 @@ export const FEATURES: Feature[] = [
     steps: ["Create a virtual account", "Deploy a strategy version", "Monitor orders, positions and P&L", "Compare with the backtest"],
   },
   {
-    slug: "brokers", title: "Multi-Broker Integration", eyebrow: "Connect", status: "Angel One read-only today",
+    slug: "brokers", title: "Broker link", eyebrow: "Connect", status: "Angel One read-only today",
     lead: "Link your broker account to see funds, positions, holdings and order history next to your strategies. Order placement stays locked until regulatory and broker approval.",
     appHref: "/app/brokers", appLabel: "Link a broker",
     shipped: [
@@ -71,7 +71,7 @@ export const FEATURES: Feature[] = [
     note: "Live trading is subject to eligibility, regulatory and broker approval.",
   },
   {
-    slug: "risk-management", title: "Advanced Risk Management", eyebrow: "Protect", status: "Core controls available",
+    slug: "risk-management", title: "Risk controls", eyebrow: "Protect", status: "Core controls available",
     lead: "Risk is designed into every layer: rules carry their own exits, accounts are protected by MFA and roles, every action is audited, and live execution is locked behind a regulatory gate.",
     appHref: "/app/strategies", appLabel: "Set strategy risk",
     shipped: [

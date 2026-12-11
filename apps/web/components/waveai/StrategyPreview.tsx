@@ -48,7 +48,7 @@ export function StrategyPreview({ draft, savedId, busy, onOpen, onBacktest, canW
     <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: "easeOut" }}
       aria-label="Strategy preview"
       className={cn("relative overflow-hidden rounded-2xl border bg-surface", ready ? "border-accent/40" : "border-warn/40")}>
-      <div aria-hidden className={cn("absolute inset-x-0 top-0 h-px bg-gradient-to-r", ready ? "from-transparent via-accent to-transparent" : "from-transparent via-warn to-transparent")} />
+      <div aria-hidden className={cn("absolute inset-x-0 top-0 h-0.5", ready ? "bg-accent" : "bg-warn")} />
       <header className="flex flex-wrap items-start gap-3 border-b border-line/60 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="label !text-[10px]">Strategy draft</div>

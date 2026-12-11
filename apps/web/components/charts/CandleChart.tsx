@@ -19,7 +19,7 @@ export function CandleChart({ bars, height = 440 }: { bars: Bar[]; height?: numb
     const chart = createChart(ref.current, {
       height,
       autoSize: true,
-      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: c.muted, fontFamily: "var(--font-geist-mono), monospace", fontSize: 11 },
+      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: c.muted, fontFamily: typeof document !== "undefined" ? getComputedStyle(document.body).fontFamily : "system-ui, sans-serif", fontSize: 11 },
       grid: { vertLines: { color: c.line }, horzLines: { color: c.line } },
       rightPriceScale: { borderColor: c.line },
       timeScale: { borderColor: c.line, timeVisible: true },

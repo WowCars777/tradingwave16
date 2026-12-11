@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUp, Bot, ChartColumn, ChartPie, CodeXml, Cpu, FlaskConical, Info, Lock, MessageSquarePlus, ShieldAlert,
-  ShieldCheck, Square, Telescope, User, WandSparkles, type LucideIcon,
+  ShieldCheck, Square, Telescope, User, Workflow, type LucideIcon,
 } from "lucide-react";
 import {
   ApiUnreachableError, api, errMsg, onApiStatus,
@@ -19,7 +19,7 @@ import { ToolCallCard } from "@/components/waveai/ToolCallCard";
 import { FreeWaveAI } from "@/components/waveai/FreeWaveAI";
 
 const ICONS: Record<string, LucideIcon> = {
-  strategy: WandSparkles, backtest: FlaskConical, research: Telescope, analytics: ChartColumn,
+  strategy: Workflow, backtest: FlaskConical, research: Telescope, analytics: ChartColumn,
   risk: ShieldAlert, portfolio: ChartPie, developer: CodeXml,
 };
 const DRAFT_KEY = "tw.waveai.draft";
@@ -55,7 +55,7 @@ function AgentButton({ a, active, onClick, compact }: { a: AiAgent; active: bool
         compact ? "shrink-0 px-3 py-2" : "w-full px-3 py-2.5", active ? "text-fg" : "text-muted hover:bg-raised/60 hover:text-fg")}>
       {active && (
         <motion.span layoutId={compact ? "agent-active-m" : "agent-active"} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
-          className="absolute inset-0 rounded-xl border border-accent/40 bg-gradient-to-r from-accent/[0.14] to-accent2/[0.08]" aria-hidden />
+          className="absolute inset-0 rounded-[5px] bg-raised" aria-hidden />
       )}
       <span className={cn("relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition",
         active ? "border-accent/40 bg-accent/15 text-accent" : "border-line bg-surface text-subtle group-hover:text-accent")}>
@@ -281,11 +281,10 @@ function Workspace() {
 
         {/* Chat */}
         <section className="relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface" aria-label="WaveAI conversation">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-accent/[0.06] via-accent2/[0.03] to-transparent" />
           <header className="relative flex items-center gap-3 border-b border-line/60 px-4 py-3">
             {agent ? (
               <>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent/25 to-accent2/25 text-accent">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line text-muted">
                   {(() => { const Icon = ICONS[agent.id] ?? Bot; return <Icon size={17} aria-hidden />; })()}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -306,9 +305,7 @@ function Workspace() {
             ) : msgs.length === 0 ? (
               <motion.div key={agentId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-xl py-6 text-center sm:py-10">
                 <div className="relative mx-auto grid h-14 w-14 place-items-center">
-                  <motion.span aria-hidden className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/30 to-accent2/30 blur-md"
-                    animate={reduce ? undefined : { opacity: [0.5, 0.9, 0.5] }} transition={{ duration: 3, repeat: Infinity }} />
-                  <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-surface text-accent">
+                  <span className="relative grid h-12 w-12 place-items-center rounded-md border border-line bg-surface text-muted">
                     {(() => { const Icon = (agent && ICONS[agent.id]) || Bot; return <Icon size={24} aria-hidden />; })()}
                   </span>
                 </div>
@@ -329,14 +326,14 @@ function Workspace() {
                 <AnimatePresence initial={false}>
                   {msgs.map((m) => m.role === "user" ? (
                     <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex justify-end gap-3">
-                      <div className="max-w-[85%] rounded-2xl rounded-tr-md bg-gradient-to-br from-accent/[0.16] to-accent2/[0.12] px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
+                      <div className="max-w-[85%] rounded-md bg-raised px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
                         <span className="sr-only">You said: </span><p className="whitespace-pre-wrap break-words">{m.text}</p>
                       </div>
                       <span className="hidden h-8 w-8 shrink-0 place-items-center rounded-full bg-raised text-muted sm:grid" aria-hidden><User size={14} /></span>
                     </motion.div>
                   ) : (
                     <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3">
-                      <span className="hidden h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent/30 to-accent2/30 text-accent sm:grid" aria-hidden><Bot size={14} /></span>
+                      <span className="hidden h-8 w-8 shrink-0 place-items-center rounded-md border border-line text-muted sm:grid" aria-hidden><Bot size={14} /></span>
                       <div className="min-w-0 flex-1 space-y-3">
                         <span className="sr-only">WaveAI: </span>
                         {m.tools.filter((c) => c.status === "executed" && c.access === "read").length > 0 && (
@@ -346,7 +343,7 @@ function Workspace() {
                         )}
                         {m.error ? <ErrorBox message={m.error} /> : (
                           <div className={cn("rounded-2xl rounded-tl-md border px-4 py-3", m.turn?.refused ? "border-warn/40 bg-warn/[0.06]" : "border-line/70 bg-raised/30")}>
-                            {m.turn?.refused && <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-warn"><ShieldAlert size={12} aria-hidden /> Outside what WaveAI can do</div>}
+                            {m.turn?.refused && <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-warn"><ShieldAlert size={12} aria-hidden /> Outside what WaveAI can do</div>}
                             {m.text ? <Markdown text={m.text} /> : <Typing />}
                             {m.streaming && m.text && <span aria-hidden className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-accent" />}
                           </div>
@@ -378,7 +375,7 @@ function Workspace() {
           </div>
 
           {/* Composer */}
-          <div className="relative border-t border-line/60 bg-surface/90 p-3 backdrop-blur">
+          <div className="relative border-t border-line bg-surface p-3">
             <form className="mx-auto flex max-w-3xl items-end gap-2" onSubmit={(e) => { e.preventDefault(); send(input); }}>
               <label htmlFor="wa-in" className="sr-only">Message {agent?.name ?? "WaveAI"}</label>
               <textarea id="wa-in" ref={inputRef} rows={1} value={input} disabled={apiDown || !agent}

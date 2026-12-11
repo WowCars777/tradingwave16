@@ -13,7 +13,7 @@ export function ConsentBanner() {
   }, []);
   if (!show) return null;
   return (
-    <div role="dialog" aria-live="polite" aria-label="Cookie consent" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl backdrop-blur-xl md:inset-x-auto md:right-6">
+    <div role="dialog" aria-live="polite" aria-label="Cookie consent" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-md border border-line bg-surface p-4 shadow-glass md:inset-x-auto md:right-6">
       <p className="text-sm text-muted">We&apos;d like to measure site usage with privacy-friendly analytics. Nothing is loaded unless you agree. <Link href="/legal/cookies" className="text-accent underline">Cookie policy</Link></p>
       <div className="mt-3 flex justify-end gap-2">
         <button className="btn-ghost h-9" onClick={() => { setConsent("denied"); setShow(false); }}>Decline</button>

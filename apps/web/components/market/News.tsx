@@ -20,13 +20,13 @@ const Card = memo(function Card({ n, feature }: { n: NewsItem; feature?: boolean
         // eslint-disable-next-line @next/next/no-img-element
         <img src={n.image} alt="" loading="lazy" className={cn("w-full object-cover", feature ? "h-56" : "h-32")} />
       ) : (
-        <div className={cn("relative grid place-items-center overflow-hidden border-b border-line/50 bg-gradient-to-br from-raised to-surface", feature ? "h-40" : "h-20")} aria-hidden>
-          <div className="grid-bg absolute inset-0 opacity-60" /><span className="relative text-[11px] font-semibold uppercase tracking-[0.2em] text-subtle">{n.source}</span>
+        <div className={cn("relative flex items-end overflow-hidden border-b border-line bg-raised px-4 py-3", feature ? "h-32" : "h-14")} aria-hidden>
+          <span className="text-[13px] font-semibold text-muted">{n.source}</span>
         </div>
       )}
       <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em]"><span className="text-accent">{label}</span><span className="text-subtle">· {ago(n.published_at)}</span></div>
-        <h3 className={cn("mt-2 font-semibold leading-snug tracking-tight text-fg", feature ? "text-lg md:text-xl" : "text-sm")}>{n.title}</h3>
+        <div className="flex items-center gap-2 text-[12px]"><span className="font-medium text-fg">{label}</span><span className="text-subtle">· {ago(n.published_at)}</span></div>
+        <h3 className={cn("mt-1.5 font-semibold leading-snug text-fg", feature ? "text-lg" : "text-[15px]")}>{n.title}</h3>
         {n.summary && <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted">{n.summary}</p>}
         <div className="mt-auto flex items-center justify-between pt-4 text-[11px] text-subtle">
           <span className="truncate">{n.source} · <time dateTime={new Date(n.published_at * 1000).toISOString()}>{new Date(n.published_at * 1000).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" })} IST</time></span>

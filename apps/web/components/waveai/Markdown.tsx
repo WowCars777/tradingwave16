@@ -44,7 +44,7 @@ export function Markdown({ text }: { text: string }) {
     }
     const h = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
     if (h) {
-      blocks.push(<h4 key={key++} className={h[1].length <= 2 ? "mb-1 mt-3 font-display text-[1.2rem] leading-snug text-fg" : "mb-1 mt-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-fg"}>{inline(h[2])}</h4>);
+      blocks.push(<h4 key={key++} className={h[1].length <= 2 ? "mb-1 mt-3 text-base font-semibold leading-snug text-fg" : "mb-1 mt-3 text-[13px] font-semibold text-fg"}>{inline(h[2])}</h4>);
       i++; continue;
     }
     if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) { blocks.push(<hr key={key++} className="my-3 border-line/60" />); i++; continue; }

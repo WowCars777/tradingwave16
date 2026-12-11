@@ -20,9 +20,9 @@ export function FeedPill({ className, compactUntil }: { className?: string; comp
   const tone = failed ? "down" : age === null ? "idle" : age < 45 * 60 ? "ok" : age < 120 * 60 ? "warn" : "down";
   return (
     <Link href="/data-sources" title="Market-data pipeline: when the snapshot was last built. Open the public status page."
-      className={cn("inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-surface/60 px-2.5 text-[11px] text-muted transition hover:border-accent/50 hover:text-fg", className)}>
-      <span className={cn("h-1.5 w-1.5 rounded-full", tone === "ok" && "bg-up animate-pulse-dot", tone === "warn" && "bg-warn", tone === "down" && "bg-down", tone === "idle" && "bg-subtle")} aria-hidden />
-      <span className={cn("hidden", compactUntil === "min-[1600px]" ? "min-[1600px]:inline" : "sm:inline")}>Data feed</span>
+      className={cn("inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 text-[12px] text-muted transition-colors hover:bg-raised hover:text-fg", className)}>
+      <span className={cn("h-1.5 w-1.5 rounded-full", tone === "ok" && "bg-up", tone === "warn" && "bg-warn", tone === "down" && "bg-down", tone === "idle" && "bg-subtle")} aria-hidden />
+      <span className={cn("hidden", compactUntil === "min-[1600px]" ? "min-[1500px]:inline" : "sm:inline")}>Data updated</span>
       {failed ? <span>offline</span> : at ? <Ago ts={at} /> : <span>…</span>}
     </Link>
   );

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowRight, Receipt, RefreshCcw, ShieldCheck, Smartphone } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/marketing/SiteChrome";
 import { PricingPlans } from "@/components/marketing/PricingPlans";
 import { FEATURE_LABELS, FEATURE_ORDER, PLANS, limitText } from "@/lib/plans";
@@ -19,26 +19,24 @@ export default function PricingPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <section className="relative overflow-hidden border-b border-line/60">
-          <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_20%,black,transparent)]" aria-hidden />
-          <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-            <div className="mx-auto max-w-2xl text-center">
-              <div className="label">Pricing</div>
-              <h1 className="mt-3 font-display text-5xl leading-[1.02] md:text-6xl">Pay for the research you <em className="text-gradient-accent pr-[0.06em]">run.</em></h1>
-              <p className="mt-4 text-muted">Start free, upgrade when your backtests and paper deployments outgrow it. Every plan includes Indian charge models, the strategy validator and the full audit trail.</p>
+        <section className="border-b border-line">
+          <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-10 md:px-8 md:pt-12">
+            <div className="max-w-2xl">
+              <div className="text-[13px] text-subtle">Pricing</div>
+              <h1 className="mt-2 text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[2.25rem]">Plans priced by how many backtests and paper deployments you run</h1>
+              <p className="mt-3 text-base leading-relaxed text-muted">Market pages are free for everyone. Every plan includes Indian charge models, the strategy validator and the audit trail. Prices exclude 18% GST.</p>
             </div>
-            <div className="mt-10"><PricingPlans /></div>
-            <div className="mt-8 grid gap-3 text-sm text-muted sm:grid-cols-2 lg:grid-cols-4">
-              {[[Receipt, "GST tax invoice with your GSTIN"], [Smartphone, "UPI AutoPay, cards and netbanking"], [RefreshCcw, "Prorated upgrades, cancel any time"], [ShieldCheck, "Payments processed by Razorpay"]].map(([I, t]) => {
-                const Icon = I as typeof Receipt;
-                return <div key={t as string} className="flex items-center gap-2 rounded-xl border border-line/60 px-3 py-2.5"><Icon size={15} className="text-accent" />{t as string}</div>;
-              })}
-            </div>
+            <div className="mt-8"><PricingPlans /></div>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">
+              {["GST tax invoice with your GSTIN", "UPI AutoPay, cards and netbanking", "Prorated upgrades, cancel any time", "Payments processed by Razorpay"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5"><Check size={13} className="text-subtle" />{t}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-16 md:px-8" aria-labelledby="compare-h">
-          <h2 id="compare-h" className="text-2xl font-semibold tracking-tight">Compare limits</h2>
+        <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8" aria-labelledby="compare-h">
+          <h2 id="compare-h" className="text-xl font-semibold tracking-[-0.015em]">Compare limits</h2>
           <p className="mt-1 text-sm text-muted">Limits apply per workspace. Daily limits reset at midnight IST.</p>
           <div className="panel mt-6 overflow-x-auto">
             <table className="table-tw min-w-[640px]">
@@ -54,14 +52,14 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section className="border-t border-line/60" aria-labelledby="faq-h">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1fr_2fr] md:px-8">
+        <section className="border-t border-line" aria-labelledby="faq-h">
+          <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 md:grid-cols-[1fr_2fr] md:px-8">
             <div>
-              <h2 id="faq-h" className="text-2xl font-semibold tracking-tight">Billing questions</h2>
+              <h2 id="faq-h" className="text-xl font-semibold tracking-[-0.015em]">Billing questions</h2>
               <p className="mt-2 text-sm text-muted">Something else? Write to <a className="text-accent hover:underline" href="mailto:billing@tradingwave.in">billing@tradingwave.in</a> or call <a className="num text-accent hover:underline" href="tel:+919019088160">+91 90190 88160</a>.</p>
               <Link href="/signup" className="btn-primary mt-6">Create a free account <ArrowRight size={14} /></Link>
             </div>
-            <dl className="divide-y divide-line/60">
+            <dl className="divide-y divide-line">
               {faqs.map(([q, a]) => (
                 <div key={q} className="py-4 first:pt-0">
                   <dt className="font-medium">{q}</dt>

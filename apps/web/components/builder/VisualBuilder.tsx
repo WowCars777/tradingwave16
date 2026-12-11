@@ -147,7 +147,7 @@ export function VisualBuilder({ model, onChange, indicators, indicatorsError }: 
           </section>
         </aside>
       </div>
-      <DragOverlay>{activeLabel && <div className="glass px-3 py-2 text-sm shadow-glow">{activeLabel}</div>}</DragOverlay>
+      <DragOverlay>{activeLabel && <div className="glass px-3 py-2 text-sm shadow-glass">{activeLabel}</div>}</DragOverlay>
     </DndContext>
   );
 }
@@ -170,7 +170,7 @@ function Group({ side, model, onChange, indicators, icon, title, onAdd, onUpdate
   const g = model[side];
   const { setNodeRef, isOver } = useDroppable({ id: side });
   return (
-    <section aria-label={`${title} conditions`} className={cn("panel p-4 transition", isOver && "border-accent/60 shadow-glow")}>
+    <section aria-label={`${title} conditions`} className={cn("panel p-4 transition", isOver && "border-accent/60")}>
       <header className="mb-3 flex flex-wrap items-center gap-3">
         <h3 className="flex items-center gap-2 text-sm font-semibold"><span className="text-accent">{icon}</span>{title}</h3>
         {side === "entry" && (

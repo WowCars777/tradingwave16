@@ -45,7 +45,7 @@ export default function AdminMarketData() {
         <Card className="mt-4" title="Providers">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1100px] text-left text-xs">
-              <thead className="text-[10px] uppercase tracking-wider text-subtle">
+              <thead className="text-xs text-subtle">
                 <tr>{["Provider", "Connection", "API auth", "Exchange coverage", "Last success", "Avg latency", "Reconnects", "Errors", "Rate limit", "Commercial / public display", "Public"].map((h) => <th key={h} className="px-2 py-2 font-medium">{h}</th>)}</tr>
               </thead>
               <tbody className="divide-y divide-line/50">

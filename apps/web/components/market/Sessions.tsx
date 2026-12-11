@@ -22,7 +22,7 @@ export const SessionChip = memo(function SessionChip({ s, showTime = true }: { s
   const tip = [`${s.name}`, `Hours (${s.tz}): ${s.hours}`, s.holiday ? `Holiday: ${s.holiday}` : null, next ? `${s.state === "open" ? "Closes" : "Opens"} ${next} local` : null,
     s.holidays_verified ? null : "Holiday calendar not loaded for this date: status uses regular hours only", s.notes].filter(Boolean).join("\n");
   return (
-    <span title={tip} className="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-bg/40 px-2 py-0.5 text-[10px] text-muted">
+    <span title={tip} className="inline-flex items-center gap-1.5 rounded-[4px] border border-line px-1.5 py-0.5 text-[11px] text-muted">
       <span className={cn("h-1.5 w-1.5 rounded-full", DOT[s.state] ?? "bg-subtle")} aria-hidden />
       <span className="font-semibold text-fg">{s.id}</span>
       <span>{STATE_LABEL[s.state] ?? s.state}</span>
@@ -43,7 +43,7 @@ export function SessionsBoard({ regions }: { regions?: string[] }) {
         {rows.map((s) => {
           const next = s.next_change ? new Date(s.next_change * 1000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : null;
           return (
-            <li key={s.id} className="flex items-center justify-between gap-3 rounded-xl border border-line/60 bg-surface/60 px-3.5 py-2.5">
+            <li key={s.id} className="flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-3.5 py-2.5">
               <div className="min-w-0">
                 <div className="flex items-center gap-2"><span className={cn("h-2 w-2 rounded-full", DOT[s.state] ?? "bg-subtle")} /><span className="truncate text-sm font-medium">{s.name}</span></div>
                 <div className="mt-0.5 truncate text-[11px] text-subtle">{s.hours} {s.mode === "regular" ? `· ${s.tz.split("/")[1]?.replace("_", " ") ?? s.tz}` : ""}{s.holiday ? ` · ${s.holiday}` : ""}</div>

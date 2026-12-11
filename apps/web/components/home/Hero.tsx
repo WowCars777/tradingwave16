@@ -1,87 +1,107 @@
 "use client";
 import Link from "next/link";
 import { memo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Radio } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/format";
-import { fmtPct, fmtPrice, useMarketSubscription, useQuote } from "@/lib/market";
-import { FlashNumber, StatusBadge } from "@/components/market/Status";
+import { fmtChange, fmtPct, fmtPrice, useMarketSubscription, useQuote } from "@/lib/market";
+import { Ago, FlashNumber, StatusBadge } from "@/components/market/Status";
 import { useSessions, SessionChip } from "@/components/market/Sessions";
-import { RotatingWords, SplitReveal } from "./Kinetic";
 
-const PULSE = ["NIFTY50", "SENSEX", "BANKNIFTY", "USDINR", "GOLD", "BTCUSD"];
-const EASE = [0.22, 1, 0.36, 1] as const;
+const BOARD = ["NIFTY50", "SENSEX", "BANKNIFTY", "NIFTYFIN", "INDIAVIX", "USDINR", "GOLD", "BTCUSD"];
+const NAMES: Record<string, string> = { NIFTY50: "NIFTY 50", SENSEX: "SENSEX", BANKNIFTY: "BANK NIFTY", NIFTYFIN: "FINNIFTY", INDIAVIX: "INDIA VIX", USDINR: "USD/INR", GOLD: "Gold", BTCUSD: "BTC/USD" };
 
-const PulseRow = memo(function PulseRow({ id }: { id: string }) {
+const BoardRow = memo(function BoardRow({ id }: { id: string }) {
   const q = useQuote(id);
-  const has = q && q.price !== null;
-  const up = (q?.change ?? 0) >= 0;
+  const has = !!q && q.price !== null;
+  const tone = !has ? "" : (q!.change ?? 0) > 0 ? "text-up" : (q!.change ?? 0) < 0 ? "text-down" : "text-muted";
   return (
-    <li className="flex items-center justify-between gap-3 py-2.5">
-      <div className="min-w-0">
-        <div className="text-[13px] font-medium">{q?.short ?? id}</div>
-        <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-subtle">{q && <StatusBadge status={q.status} className="!px-1.5 !py-0 !text-[9px]" />}<span className="truncate">{q?.source ?? ""}</span></div>
-      </div>
-      <div className="text-right">
-        {has ? (<>
-          <FlashNumber value={q.price} text={fmtPrice(q.price, q.decimals)} className="block text-[15px] font-medium" />
-          <span className={cn("num text-[11px]", up ? "text-up" : "text-down")}>{fmtPct(q.change_pct)}</span>
-        </>) : <span className="text-[11px] text-subtle">{q ? "unavailable" : <span className="inline-block h-4 w-16 animate-pulse rounded bg-raised" />}</span>}
-      </div>
-    </li>
+    <tr className="border-t border-line first:border-t-0">
+      <td className="py-2.5 pl-4 pr-2">
+        <div className="text-[13px] font-medium text-fg">{q?.short ?? NAMES[id] ?? id}</div>
+        <div className="truncate text-[11px] text-subtle sm:hidden">{q?.source ?? ""}</div>
+      </td>
+      <td className="px-2 py-2.5 text-right">
+        {has ? <FlashNumber value={q!.price} text={fmtPrice(q!.price, q!.decimals)} className="text-[13px] font-medium" />
+          : <span className="text-[12px] text-subtle">{q ? "Unavailable" : <span className="inline-block h-3.5 w-16 animate-pulse rounded-sm bg-raised align-middle" />}</span>}
+      </td>
+      <td className={cn("num hidden px-2 py-2.5 text-right text-[13px] md:table-cell", tone)}>{has ? fmtChange(q!.change, q!.decimals) : ""}</td>
+      <td className={cn("num px-2 py-2.5 text-right text-[13px]", tone)}>{has ? fmtPct(q!.change_pct) : ""}</td>
+      <td className="px-2 py-2.5">{q && <StatusBadge status={q.status} />}</td>
+      <td className="hidden max-w-[220px] truncate py-2.5 pl-2 pr-4 text-[12px] text-subtle sm:table-cell" title={q?.source ?? undefined}>{q?.source ?? ""}</td>
+    </tr>
   );
 });
 
-function MarketPulse() {
-  useMarketSubscription(PULSE);
+function MarketBoard() {
+  useMarketSubscription(BOARD);
   const { data } = useSessions();
-  const ex = (data?.exchanges ?? []).filter((s) => ["NSE", "NYSE", "LSE", "TSE", "HKEX", "CRYPTO"].includes(s.id));
+  const nifty = useQuote("NIFTY50");
+  const ex = (data?.exchanges ?? []).filter((s) => ["NSE", "BSE", "NYSE", "LSE", "TSE", "HKEX", "CRYPTO"].includes(s.id));
   return (
-    <div className="relative">
-      <div className="absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(55%_55%_at_60%_40%,rgb(var(--accent)/0.10),transparent_70%)] blur-2xl" aria-hidden />
-      <div className="card-premium overflow-hidden backdrop-blur-xl">
-        <div className="glow-ring" aria-hidden />
-        <div className="flex items-center justify-between border-b border-line/60 px-4 py-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted"><Radio size={13} className="text-accent" /> Market pulse</div>
-          <Link href="/markets" className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline">All markets <ArrowUpRight size={12} /></Link>
+    <div className="overflow-hidden rounded-md border border-line bg-surface">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <h2 className="text-[13px] font-semibold">Market board</h2>
+        <div className="flex items-center gap-3 text-[12px] text-subtle">
+          {nifty?.last_update ? <Ago ts={nifty.last_update} prefix="NIFTY updated " className="hidden sm:inline" /> : null}
+          <Link href="/markets" className="inline-flex items-center gap-1 text-accent hover:underline">All markets <ArrowRight size={12} /></Link>
         </div>
-        <ul className="divide-y divide-line/50 px-4">{PULSE.map((id) => <PulseRow key={id} id={id} />)}</ul>
-        <div className="border-t border-line/60 px-4 py-3">
-          <div className="label mb-2">Sessions now</div>
-          <div className="flex flex-wrap gap-1.5">{ex.length ? ex.map((s) => <SessionChip key={s.id} s={s} />) : Array.from({ length: 6 }).map((_, i) => <span key={i} className="h-5 w-20 animate-pulse rounded-full bg-raised" />)}</div>
-        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[340px] text-left">
+          <thead>
+            <tr className="border-b border-line text-[12px] text-subtle">
+              <th className="py-2 pl-4 pr-2 font-normal">Instrument</th>
+              <th className="px-2 py-2 text-right font-normal">Last</th>
+              <th className="hidden px-2 py-2 text-right font-normal md:table-cell">Change</th>
+              <th className="px-2 py-2 text-right font-normal">%</th>
+              <th className="px-2 py-2 font-normal">Status</th>
+              <th className="hidden py-2 pl-2 pr-4 font-normal sm:table-cell">Source</th>
+            </tr>
+          </thead>
+          <tbody>{BOARD.map((id) => <BoardRow key={id} id={id} />)}</tbody>
+        </table>
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-line px-4 py-2.5">
+        <span className="mr-1 text-[12px] text-subtle">Sessions</span>
+        {ex.length ? ex.map((s) => <SessionChip key={s.id} s={s} />) : Array.from({ length: 6 }).map((_, i) => <span key={i} className="h-5 w-20 animate-pulse rounded-[4px] bg-raised" />)}
       </div>
     </div>
   );
 }
 
+const FACTS: [string, string][] = [
+  ["Indian markets", "NIFTY, SENSEX and all NIFTY 50 stocks, delayed, with the source and update time shown"],
+  ["Crypto", "BTC, ETH, SOL and XRP streamed live from Coinbase, Kraken as fallback"],
+  ["Backtesting", "Rules tested on real historical bars with Indian charges and slippage"],
+  ["Paper trading", "Virtual money at delayed market prices; orders never reach a broker"],
+  ["Live orders", "Locked pending SEBI review and broker approval. Angel One links read-only"],
+];
+
 export function Hero() {
-  const reduce = useReducedMotion();
   return (
-    <section className="noise relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(70%_55%_at_30%_-10%,rgb(var(--accent)/0.10),transparent_60%),radial-gradient(45%_40%_at_95%_25%,rgb(var(--accent-2)/0.07),transparent_70%)]" aria-hidden />
-      <div className="grid-bg absolute inset-0 -z-10 [mask-image:radial-gradient(75%_65%_at_50%_35%,black,transparent)]" aria-hidden />
-      <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 pb-20 pt-14 md:px-8 lg:grid-cols-[1.25fr_0.9fr] lg:pb-28 lg:pt-24">
-        <div>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-surface/60 py-1 pl-1 pr-3 text-xs text-muted backdrop-blur">
-            <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">TradingWave</span>
-            Market intelligence for <RotatingWords words={["Indian equities", "derivatives", "commodities", "global indices", "crypto", "forex"]} className="font-medium text-fg" />
-          </motion.div>
-          <SplitReveal lines={["Navigate Markets.", "Trade With Intelligence."]} accentLast delay={0.15}
-            className="mt-7 font-display text-display" />
-          <motion.p initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Discover global financial markets, track opportunities, analyze market movements and automate your trading strategies with TradingWave — your intelligent destination for modern trading.
-          </motion.p>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.9 }} className="mt-9 flex flex-wrap gap-3">
-            <Link href="/markets" className="btn-primary group h-12 px-6 text-[15px]">Explore Markets <ArrowRight size={16} className="transition group-hover:translate-x-0.5" /></Link>
-            <Link href="/signup" className="btn-ghost h-12 px-6 text-[15px]">Create Free Account</Link>
-          </motion.div>
+    <section className="border-b border-line">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-12 pt-10 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-14 lg:pb-14 lg:pt-14">
+        <div className="max-w-xl">
+          <h1 className="text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.022em] md:text-[2.375rem]">
+            NSE, BSE and global markets, with the source on every price
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Follow Indian and world markets on delayed exchange data, then test trading rules on real historical bars and practise them with paper money. WaveAI answers questions about the same data.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Link href="/markets" className="btn-primary h-10 px-4">Open markets <ArrowRight size={15} /></Link>
+            <Link href="/signup" className="btn-ghost h-10 px-4">Create a free account</Link>
+          </div>
+          <dl className="mt-8 border-t border-line text-[13px]">
+            {FACTS.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line py-2.5">
+                <dt className="font-medium text-fg">{k}</dt>
+                <dd className="text-muted">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <motion.div initial={reduce ? false : { opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease: EASE, delay: 0.4 }}>
-          <MarketPulse />
-        </motion.div>
+        <MarketBoard />
       </div>
     </section>
   );

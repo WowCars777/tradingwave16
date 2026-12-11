@@ -101,7 +101,7 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
     if (!box.current) return;
     const ch = createChart(box.current, {
       autoSize: true,
-      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: c.muted, fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, attributionLogo: true,
+      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: c.muted, fontFamily: typeof document !== "undefined" ? getComputedStyle(document.body).fontFamily : "system-ui, sans-serif", fontSize: 11, attributionLogo: true,
         panes: { separatorColor: c.line, separatorHoverColor: c.accentSoft, enableResize: true } },
       grid: { vertLines: { color: c.line.replace(/[\d.]+\)$/, "0.25)") }, horzLines: { color: c.line.replace(/[\d.]+\)$/, "0.25)") } },
       rightPriceScale: { borderColor: c.line },

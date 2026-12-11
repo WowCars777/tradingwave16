@@ -1,27 +1,27 @@
 import {
   BarChart3, Bitcoin, Blocks, BookOpen, CalendarDays, CandlestickChart, Coins, FlaskConical, Gem, Globe2, Layers, LineChart, Newspaper,
-  PlugZap, ShieldCheck, Sparkles, Wallet,
+  MessageSquareText, PlugZap, ShieldCheck, Wallet,
 } from "lucide-react";
 
 export const MARKET_LINKS = [
-  { href: "/markets", label: "Markets overview", desc: "Global dashboard, sessions and movers", icon: BarChart3 },
+  { href: "/markets", label: "Markets overview", desc: "Indian and global indices, sessions, movers", icon: BarChart3 },
   { href: "/stocks", label: "Stocks", desc: "All NIFTY 50 stocks, gainers & losers", icon: LineChart },
   { href: "/derivatives", label: "Derivatives", desc: "Underlyings, India VIX, F&O basics", icon: Layers },
   { href: "/commodities", label: "Commodities", desc: "Gold, silver, crude, gas, copper futures", icon: Gem },
-  { href: "/global-markets", label: "Global Markets", desc: "US, Europe, Asia-Pacific indices", icon: Globe2 },
+  { href: "/global-markets", label: "Global markets", desc: "US, Europe, Asia-Pacific indices", icon: Globe2 },
   { href: "/crypto", label: "Crypto", desc: "Live BTC, ETH, SOL, XRP", icon: Bitcoin },
   { href: "/forex", label: "Forex", desc: "USD/INR and major pairs", icon: Coins },
-  { href: "/calendar", label: "Economic Calendar", desc: "Fed, ECB, CPI, jobs, PMI this week", icon: CalendarDays },
+  { href: "/calendar", label: "Economic calendar", desc: "Fed, ECB, CPI, jobs, PMI this week", icon: CalendarDays },
   { href: "/data-sources", label: "Data sources & status", desc: "Every provider, its chain and live health", icon: ShieldCheck },
 ];
 
 export const PLATFORM_LINKS = [
-  { href: "/platform/strategy-builder", label: "Visual Strategy Builder", desc: "Rules as blocks, plain English or code", icon: Blocks },
-  { href: "/platform/ai-strategy", label: "AI Strategy Creation", desc: "WaveAI drafts rules you approve", icon: Sparkles },
-  { href: "/platform/backtesting", label: "Advanced Backtesting", desc: "Real history, Indian charges", icon: FlaskConical },
-  { href: "/platform/paper-trading", label: "Paper Trading", desc: "Virtual money, real delayed prices", icon: Wallet },
-  { href: "/platform/brokers", label: "Multi-Broker Integration", desc: "Angel One read-only today", icon: PlugZap },
-  { href: "/platform/risk-management", label: "Advanced Risk Management", desc: "Exits, risk sizing, MFA, audit trail", icon: ShieldCheck },
+  { href: "/platform/strategy-builder", label: "Strategy builder", desc: "Rules as blocks, plain English or JSON", icon: Blocks },
+  { href: "/platform/ai-strategy", label: "WaveAI drafts", desc: "WaveAI drafts rules you approve", icon: MessageSquareText },
+  { href: "/platform/backtesting", label: "Backtesting", desc: "Real historical bars, Indian charges", icon: FlaskConical },
+  { href: "/platform/paper-trading", label: "Paper trading", desc: "Virtual money at delayed prices", icon: Wallet },
+  { href: "/platform/brokers", label: "Broker link", desc: "Angel One, read-only", icon: PlugZap },
+  { href: "/platform/risk-management", label: "Risk controls", desc: "Exits, risk sizing, two-factor, audit log", icon: ShieldCheck },
 ];
 
 export const PRIMARY_NAV: { href: string; label: string; menu?: "markets" | "platform"; wide?: boolean }[] = [
@@ -30,20 +30,20 @@ export const PRIMARY_NAV: { href: string; label: string; menu?: "markets" | "pla
   { href: "/stocks", label: "Stocks", wide: true },
   { href: "/derivatives", label: "Derivatives", wide: true },
   { href: "/commodities", label: "Commodities", wide: true },
-  { href: "/global-markets", label: "Global Markets", wide: true },
+  { href: "/global-markets", label: "Global", wide: true },
   { href: "/crypto", label: "Crypto", wide: true },
   { href: "/forex", label: "Forex", wide: true },
-  { href: "/news", label: "Market News" },
+  { href: "/news", label: "News" },
   { href: "/platform", label: "Platform", menu: "platform" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "About" },
 ];
 
 export const FOOTER: { title: string; links: [string, string][] }[] = [
   { title: "Company", links: [["About TradingWave", "/about"], ["Contact", "/contact"], ["Careers", "/careers"], ["Blog", "/blog"]] },
-  { title: "Markets", links: [["Indian Markets", "/stocks"], ["Global Markets", "/global-markets"], ["Forex", "/forex"], ["Crypto", "/crypto"], ["Commodities", "/commodities"]] },
-  { title: "Platform", links: [["Backtest lab (free)", "/app/backtest"], ["Paper trading (free)", "/app/paper"], ["WaveAI (free)", "/app/waveai"], ["Strategy Builder", "/platform/strategy-builder"], ["Broker Integrations", "/platform/brokers"], ["Pricing", "/pricing"]] },
-  { title: "Resources", links: [["Learning Academy", "/learn"], ["Market News", "/news"], ["Economic Calendar", "/calendar"], ["Data Sources & Status", "/data-sources"], ["Developer Documentation", "/developers"], ["FAQs", "/faq"]] },
-  { title: "Legal", links: [["Terms and Conditions", "/legal/terms"], ["Privacy Policy", "/legal/privacy"], ["Risk Disclosure", "/legal/risk-disclosure"], ["Regulatory Disclosures", "/legal/regulatory"], ["Cookie Policy", "/legal/cookies"]] },
+  { title: "Markets", links: [["Indian stocks", "/stocks"], ["Global markets", "/global-markets"], ["Forex", "/forex"], ["Crypto", "/crypto"], ["Commodities", "/commodities"]] },
+  { title: "Platform", links: [["Backtest lab (free)", "/app/backtest"], ["Paper trading (free)", "/app/paper"], ["WaveAI (free)", "/app/waveai"], ["Strategy builder", "/platform/strategy-builder"], ["Broker link", "/platform/brokers"], ["Pricing", "/pricing"]] },
+  { title: "Resources", links: [["Learn", "/learn"], ["News", "/news"], ["Economic calendar", "/calendar"], ["Data sources and status", "/data-sources"], ["API documentation", "/developers"], ["FAQ", "/faq"]] },
+  { title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Risk disclosure", "/legal/risk-disclosure"], ["Regulatory disclosures", "/legal/regulatory"], ["Cookies", "/legal/cookies"]] },
 ];
 
 export const Icons = { BookOpen, Newspaper, CandlestickChart };

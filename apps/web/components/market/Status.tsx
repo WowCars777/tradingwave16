@@ -6,8 +6,8 @@ import { ago, retryConnection, useConnection, type FeedStatus } from "@/lib/mark
 
 const STYLE: Record<FeedStatus, { label: string; cls: string; dot: string; title: string }> = {
   live: { label: "Live", cls: "border-up/40 text-up bg-up/10", dot: "bg-up animate-pulse-dot", title: "Real-time data from the named source" },
-  delayed: { label: "Delayed", cls: "border-accent2/40 text-accent2 bg-accent2/10", dot: "bg-accent2", title: "Real exchange data, delayed (typically ~15 minutes from the source, refreshed every 5–10 minutes while the market is open)" },
-  daily_reference: { label: "Daily reference", cls: "border-accent2/40 text-accent2 bg-accent2/10", dot: "bg-accent2", title: "Official once-a-day reference rate (delayed). Not a live or tradable price" },
+  delayed: { label: "Delayed", cls: "border-accent/35 text-accent bg-accent/5", dot: "bg-accent", title: "Real exchange data, delayed (typically ~15 minutes from the source, refreshed every 5–10 minutes while the market is open)" },
+  daily_reference: { label: "Daily reference", cls: "border-accent/35 text-accent bg-accent/5", dot: "bg-accent", title: "Official once-a-day reference rate (delayed). Not a live or tradable price" },
   market_closed: { label: "Market closed", cls: "border-line text-muted bg-raised/60", dot: "bg-muted", title: "Last value printed; the market is closed now" },
   stale: { label: "Stale", cls: "border-warn/40 text-warn bg-warn/10", dot: "bg-warn", title: "Real value, older than expected for an open market" },
   awaiting_feed: { label: "Unavailable", cls: "border-line text-subtle bg-raised/60", dot: "bg-subtle", title: "No free source publishes this value: no number is shown" },
@@ -18,7 +18,7 @@ const STYLE: Record<FeedStatus, { label: string; cls: string; dot: string; title
 export const StatusBadge = memo(function StatusBadge({ status, className, compact }: { status: FeedStatus; className?: string; compact?: boolean }) {
   const s = STYLE[status] ?? STYLE.offline;
   return (
-    <span title={s.title} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]", s.cls, className)}>
+    <span title={s.title} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border px-1.5 py-px text-[10px] font-semibold uppercase tracking-[0.03em]", s.cls, className)}>
       <span className={cn("h-1.5 w-1.5 rounded-full", s.dot)} aria-hidden />
       {!compact && s.label}
       {compact && <span className="sr-only">{s.label}</span>}
@@ -81,10 +81,9 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function AwaitingFeed({ title = "Data unavailable", children, className }: { title?: string; children?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-xl border border-dashed border-line/80 bg-bg/40 p-5", className)}>
-      <div className="pointer-events-none absolute inset-0 opacity-60 [background:repeating-linear-gradient(135deg,transparent_0_10px,rgb(var(--line)/0.25)_10px_11px)]" aria-hidden />
+    <div className={cn("relative overflow-hidden rounded-md border border-dashed border-line p-5", className)}>
       <div className="relative flex items-start gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-surface text-subtle"><PlugZap size={16} /></span>
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-line text-subtle"><PlugZap size={16} /></span>
         <div>
           <div className="text-sm font-medium text-fg">{title}</div>
           {children && <div className="mt-1 text-xs leading-relaxed text-muted">{children}</div>}
@@ -100,7 +99,7 @@ export function ConnectionNotice({ className }: { className?: string }) {
   if (c === "online") return null;
   const waking = c === "waking" || c === "connecting";
   return (
-    <div role="status" className={cn("flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-xs", waking ? "border-line bg-surface/70 text-muted" : "border-down/30 bg-down/10 text-fg", className)}>
+    <div role="status" className={cn("flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-xs", waking ? "border-line text-muted" : "border-down/30 bg-down/10 text-fg", className)}>
       {waking ? <Loader2 size={13} className="animate-spin" /> : <WifiOff size={13} className="text-down" />}
       <span>{waking ? "Loading market data…" : "Market data could not be loaded from any mirror (GitHub raw, jsDelivr, TradingWave API). No prices are shown until a source answers."}</span>
       {!waking && <button onClick={retryConnection} className="ml-auto inline-flex items-center gap-1 rounded-md border border-line px-2 py-0.5 hover:border-accent/60"><RefreshCw size={11} /> Retry</button>}

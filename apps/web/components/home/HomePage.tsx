@@ -26,38 +26,38 @@ export function HomePage() {
     <>
       <SiteHeader />
       <main id="main">
-        <Hero />
         <MarketTicker />
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-8"><TickerLegend /><ConnectionNotice className="!py-1.5" /></div>
+        <Hero />
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-2.5 md:px-8"><TickerLegend /><ConnectionNotice className="!py-1.5" /></div>
 
         <Section id="markets-in-motion">
-          <SectionHead eyebrow="Live trading chart" title="Markets in Motion."
-            sub="NIFTY 50, SENSEX, global indices, futures, FX, crypto and every NIFTY 50 stock — real candles from named sources, with volume, EMA, SMA, VWAP, Bollinger Bands, Supertrend, RSI and MACD." />
-          <div className="mt-10"><MarketsInMotion key={chartKey} defaultId={chartId} /></div>
+          <SectionHead eyebrow="Chart" title="Candles for any instrument on the board"
+            sub="NIFTY 50, SENSEX, every NIFTY 50 stock, global indices, futures, FX and crypto, from the source named under the chart. Add volume, EMA, SMA, VWAP, Bollinger Bands, Supertrend, RSI or MACD." />
+          <div className="mt-6"><MarketsInMotion key={chartKey} defaultId={chartId} /></div>
         </Section>
 
         <Section id="overview">
-          <SectionHead eyebrow="Global market overview" title="Every major market, one glance."
-            sub="Index, forex and crypto cards with exchange sessions in local time. Tap an instrument to open it in the chart."
-            action={<Link href="/markets" className="btn-ghost h-10 shrink-0">Markets dashboard <ArrowRight size={14} /></Link>} />
-          <div className="mt-10"><Lazy minHeight={900}><GlobalOverview onPick={openChart} /></Lazy></div>
+          <SectionHead eyebrow="Overview" title="Indices, currencies and crypto by region"
+            sub="Exchange sessions are shown in local time. Select an instrument to load it in the chart above."
+            action={<Link href="/markets" className="btn-ghost h-9 shrink-0">Markets dashboard <ArrowRight size={14} /></Link>} />
+          <div className="mt-6"><Lazy minHeight={900}><GlobalOverview onPick={openChart} /></Lazy></div>
         </Section>
 
         <Section id="movers">
-          <SectionHead eyebrow="Top gainers & losers" title="Scan what is moving." sub="Gainers, losers, most active and most volatile across the NIFTY 50 constituents, computed from real delayed quotes; crypto movers from live exchange data. Select a symbol to chart it." />
-          <div className="mt-10"><Lazy minHeight={520}><MoversScanner onPick={openChart} /></Lazy></div>
+          <SectionHead eyebrow="Movers" title="NIFTY 50 gainers, losers and most active" sub="Computed from delayed quotes for the 50 constituents; crypto movers from live exchange data. Select a symbol to chart it." />
+          <div className="mt-6"><Lazy minHeight={520}><MoversScanner onPick={openChart} /></Lazy></div>
         </Section>
 
         <Section id="news">
-          <SectionHead eyebrow="Market news" title="Stay Ahead of the Markets." sub="Headlines from Economic Times, Mint, Business Standard, BusinessLine and Google News, deduplicated, attributed and linked to the original — never republished."
-            action={<Link href="/news" className="btn-ghost h-10 shrink-0">All market news <ArrowRight size={14} /></Link>} />
-          <div className="mt-10"><Lazy minHeight={600}><NewsGrid limit={6} /></Lazy></div>
+          <SectionHead eyebrow="News" title="Headlines from Indian business publishers" sub="Economic Times, Mint, Business Standard, BusinessLine and Google News, deduplicated. Each headline links to the publisher; we do not republish articles."
+            action={<Link href="/news" className="btn-ghost h-9 shrink-0">All news <ArrowRight size={14} /></Link>} />
+          <div className="mt-6"><Lazy minHeight={600}><NewsGrid limit={6} /></Lazy></div>
         </Section>
 
         <Section id="calendar">
-          <SectionHead eyebrow="Economic calendar" title="The events that move markets." sub="Central-bank decisions, inflation, GDP, jobs and PMI releases with previous, forecast and actual values. Times in IST by default."
-            action={<Link href="/calendar" className="btn-ghost h-10 shrink-0">Full calendar <ArrowRight size={14} /></Link>} />
-          <div className="mt-10"><Lazy minHeight={420}><EconomicCalendar compact /></Lazy></div>
+          <SectionHead eyebrow="Economic calendar" title="Rate decisions and data releases this week" sub="Central-bank decisions, inflation, GDP, jobs and PMI with previous, forecast and actual values. Times in IST."
+            action={<Link href="/calendar" className="btn-ghost h-9 shrink-0">Full calendar <ArrowRight size={14} /></Link>} />
+          <div className="mt-6"><Lazy minHeight={420}><EconomicCalendar compact /></Lazy></div>
         </Section>
 
         <Lazy minHeight={700}><Insights /></Lazy>

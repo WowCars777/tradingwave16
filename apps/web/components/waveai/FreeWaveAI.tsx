@@ -93,7 +93,7 @@ export function FreeWaveAI({ note }: { note?: string }) {
         <div ref={scroller} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 md:p-5" aria-live="polite">
           {!msgs.length && (
             <div className="mx-auto max-w-xl py-6 text-center">
-              <h2 className="font-display text-[1.9rem] leading-tight tracking-[-0.01em]">Learn markets. Structure ideas. Test them.</h2>
+              <h2 className="text-xl font-semibold tracking-[-0.015em]">Ask about markets, indicators or a strategy idea</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">Ask about indicators, risk, F&amp;O basics or today&apos;s moves. Every answer is grounded in TradingWave&apos;s live feed with its status and time, names the model that answered — and never tells you what to buy or sell.</p>
               <div className="mt-6 grid gap-2 text-left">{STARTERS.map((s) => <button key={s} onClick={() => send(s)} className="rounded-xl border border-line/70 bg-bg/40 px-3.5 py-2.5 text-sm text-muted transition hover:border-accent/50 hover:text-fg">{s}</button>)}</div>
             </div>

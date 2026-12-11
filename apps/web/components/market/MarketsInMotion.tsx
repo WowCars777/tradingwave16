@@ -45,11 +45,11 @@ const LiveHeader = memo(function LiveHeader({ id, fallbackName, decimals }: { id
   return (
     <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
       <div>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-subtle">{q?.name ?? fallbackName}</div>
+        <div className="text-[13px] text-subtle">{q?.name ?? fallbackName}</div>
         <div className="mt-1 flex items-baseline gap-3">
           {q && q.price !== null ? (
             <>
-              <FlashNumber value={q.price} text={fmtPrice(q.price, q.decimals ?? decimals)} className="text-3xl font-semibold tracking-tight text-fg md:text-[34px]" />
+              <FlashNumber value={q.price} text={fmtPrice(q.price, q.decimals ?? decimals)} className="text-[1.75rem] font-semibold tracking-[-0.015em] text-fg" />
               <span className={cn("num text-sm font-medium", up && "text-up", down && "text-down", !up && !down && "text-muted")}>
                 {fmtChange(q.change, q.decimals)} ({fmtPct(q.change_pct)})
               </span>
@@ -58,7 +58,7 @@ const LiveHeader = memo(function LiveHeader({ id, fallbackName, decimals }: { id
           ) : q ? <span className="text-sm text-subtle">Every source in the chain is unreachable right now</span> : <Skeleton className="h-9 w-48" />}
         </div>
       </div>
-      {q?.market && <span title={provenance(q)} className="mb-1 rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted">{q.exchange_name ?? q.exchange} · {STATE_LABEL[q.market.state] ?? q.market.state}</span>}
+      {q?.market && <span title={provenance(q)} className="mb-1 rounded-[4px] border border-line px-1.5 py-0.5 text-[11px] text-muted">{q.exchange_name ?? q.exchange} · {STATE_LABEL[q.market.state] ?? q.market.state}</span>}
       {q && <StatusBadge status={q.status} className="mb-1" />}
     </div>
   );
@@ -145,7 +145,6 @@ export function MarketsInMotion({ defaultId, height = 460, className }: { defaul
 
   return (
     <div ref={wrap} className={cn("card-premium overflow-hidden", full && "!rounded-none bg-bg p-4", className)}>
-      <div className="glow-ring" aria-hidden />
       {/* toolbar */}
       <div className="relative flex flex-wrap items-center gap-2 border-b border-line/60 px-3 py-2.5 md:px-4">
         <div className="relative">

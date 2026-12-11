@@ -19,7 +19,7 @@ export function resultHref(ref: string | null): { href: string; label: string } 
 
 const tone: Record<AiToolCard["status"], string> = {
   executed: "border-line/70 bg-raised/30",
-  proposed: "border-accent/50 bg-gradient-to-br from-accent/[0.08] to-accent2/[0.06] shadow-glow",
+  proposed: "border-accent/50 bg-accent/[0.04]",
   confirmed: "border-up/40 bg-up/[0.06]",
   cancelled: "border-line/70 bg-raised/20 opacity-80",
   expired: "border-line/70 bg-raised/20 opacity-80",

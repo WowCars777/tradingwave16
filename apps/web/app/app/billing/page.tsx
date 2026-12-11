@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, ArrowUpRight, CalendarClock, Check, FileText, Loader2, Receipt, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, CalendarClock, Check, FileText, Loader2, Receipt, RotateCcw, ShieldCheck } from "lucide-react";
 import { api, errMsg, type BillingProfile, type BillingSummary, type Checkout, type Interval, type Invoice, type PlanChange, type PlanInfo } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
 import { d } from "@/lib/format";
@@ -268,7 +268,7 @@ function ChangeDialog({ plan, interval, summary, onClose, onCheckout, onDone }: 
     <Modal open title={sub ? `Change to ${plan.name}` : `${plan.name} plan`} onClose={onClose}
       footer={<>
         <button className="btn-ghost" onClick={onClose}>Not now</button>
-        {!sub && canTrial && <button className="btn-ghost" disabled={busy} onClick={() => run(() => api.billing.subscribe({ plan_code: plan.code, interval, trial: true }), `Your ${plan.trial_days}-day ${plan.name} trial has started.`)}><Sparkles size={14} /> Start free trial</button>}
+        {!sub && canTrial && <button className="btn-ghost" disabled={busy} onClick={() => run(() => api.billing.subscribe({ plan_code: plan.code, interval, trial: true }), `Your ${plan.trial_days}-day ${plan.name} trial has started.`)}>Start free trial</button>}
         {!sub && <button className="btn-primary" disabled={busy || needsState} onClick={() => run(() => api.billing.subscribe({ plan_code: plan.code, interval }), "Subscribed.")}>{busy ? <Loader2 size={14} className="animate-spin" /> : null} Pay {money(Math.round(amount * (currency === "INR" ? 1.18 : 1)), currency)}</button>}
         {sub && preview && <button className="btn-primary" disabled={busy || (preview.type === "upgrade" && needsState)} onClick={() => run(() => api.billing.change({ plan_code: plan.code, interval }),
           preview.type === "downgrade" ? `You'll move to ${plan.name} on ${d(preview.effective_at)}.` : `You're now on ${plan.name}.`)}>

@@ -18,7 +18,7 @@ const ENDPOINTS = [
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Developers" title="Developer documentation." sub="Public market-data endpoints need no authentication; the platform API (strategies, backtests, paper trading, brokers, WaveAI, billing) uses bearer tokens. Full reference: OpenAPI." >
+      <PageHero eyebrow="Developers" title="API documentation" sub="Public market-data endpoints need no authentication; the platform API (strategies, backtests, paper trading, brokers, WaveAI, billing) uses bearer tokens. Full reference: OpenAPI." >
         <a href={`${API_URL}/docs`} className="btn-primary h-11 px-5" target="_blank" rel="noopener noreferrer">Open the API reference</a>
       </PageHero>
       <Block title="Market data (public)" sub="The static site reads the same data from the repository's data branch (v1/snapshot.json, v1/bars/*, v1/news.json, v1/calendar.json, v1/status.json). Every value carries provider, fetched_at, market time and status: live, delayed, market_closed, stale or offline.">

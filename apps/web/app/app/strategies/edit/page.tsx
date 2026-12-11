@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Blocks, Code2, FlaskConical, History, Save, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Blocks, Code2, FlaskConical, History, MessageSquareText, Save, X } from "lucide-react";
 import { api, emptyDsl, errMsg, type Indicator, type Strategy, type StrategyDSL, type StrategyVersion, type ValidateResult } from "@/lib/api";
 import { dt } from "@/lib/format";
 import { VisualBuilder } from "@/components/builder/VisualBuilder";
@@ -160,7 +160,7 @@ function Editor() {
       <div className="mb-5">
         <Tabs label="Builder mode" value={tab} onChange={setTab} items={[
           { id: "visual", label: <span className="flex items-center gap-1.5"><Blocks size={14} /> Visual</span> },
-          { id: "ai", label: <span className="flex items-center gap-1.5"><Sparkles size={14} /> AI</span> },
+          { id: "ai", label: <span className="flex items-center gap-1.5"><MessageSquareText size={14} /> WaveAI</span> },
           { id: "code", label: <span className="flex items-center gap-1.5"><Code2 size={14} /> Code</span> },
         ]} />
       </div>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact", description: "Contact Trad
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Contact" title="Talk to TradingWave." sub="Questions about the platform, plans, data or partnerships — call or write and we will get back to you." />
+      <PageHero eyebrow="Contact" title="Contact" sub="Questions about the platform, plans, data or partnerships. Call or write and we will get back to you." />
       <Block title="Reach us">
         <div className="grid gap-4 md:grid-cols-3">
           <a href="tel:+919019088160" className="card-premium hoverable p-6"><Phone className="text-accent" size={20} /><div className="label mt-4">Phone</div><div className="num mt-1 text-lg font-semibold">+91 901 908 8160</div></a>

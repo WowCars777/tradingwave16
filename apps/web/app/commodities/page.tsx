@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Commodities", description: "Gold, si
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Commodities · global futures" title="Gold, silver and energy — the global benchmarks." sub="COMEX gold, silver and copper, NYMEX WTI crude and natural gas, and ICE Brent: front-month futures in USD, delayed. These are the international benchmarks MCX contracts track; they are not MCX prices." />
+      <PageHero eyebrow="Commodities · global futures" title="Gold, silver, crude and gas futures" sub="COMEX gold, silver and copper, NYMEX WTI crude and natural gas, and ICE Brent: front-month futures in USD, delayed. These are the international benchmarks MCX contracts track; they are not MCX prices." />
       <MarketBoard chart={{ defaultId: "GOLD", title: "Commodity chart" }} overview={{ only: ["commodity", "fx"], title: "Global futures and the rupee" }} sessions={{ regions: ["india", "commodity"], title: "MCX and global commodity sessions" }} news={{ initial: "commodities", limit: 6, title: "Commodity news" }}>
         <Block eyebrow="How MCX works" title="Commodity futures basics" sub="General education, not advice.">
           <div className="grid gap-4 md:grid-cols-3">

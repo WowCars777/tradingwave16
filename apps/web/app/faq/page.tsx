@@ -17,7 +17,7 @@ const FAQ = [
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="FAQs" title="Frequently asked questions." />
+      <PageHero eyebrow="FAQs" title="Frequently asked questions" />
       <Block title="Answers">
         <div className="divide-y divide-line/60 rounded-2xl border border-line/60">
           {FAQ.map(([q, a]) => <details key={q} className="group p-5 open:bg-surface/50"><summary className="cursor-pointer list-none font-medium marker:hidden">{q}<span className="float-right text-accent transition group-open:rotate-45">+</span></summary><p className="mt-3 text-sm leading-relaxed text-muted">{a}</p></details>)}
