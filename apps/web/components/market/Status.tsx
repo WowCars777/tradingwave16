@@ -1,5 +1,5 @@
 "use client";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Loader2, PlugZap, RefreshCw, WifiOff } from "lucide-react";
 import { cn } from "@/lib/format";
 import { ago, retryConnection, useConnection, type FeedStatus } from "@/lib/market";
@@ -26,10 +26,25 @@ export const StatusBadge = memo(function StatusBadge({ status, className, compac
   );
 });
 
-/** "Source · updated 12s ago" line. Re-renders itself every 5 s only. */
+/* One shared 1-second clock for every "updated X ago" label on the page (one timer, not one per label). */
+const clockListeners = new Set<() => void>();
+let clockNow = 0, clockTimer: ReturnType<typeof setInterval> | null = null;
+function subscribeClock(l: () => void) {
+  clockListeners.add(l);
+  if (!clockTimer) clockTimer = setInterval(() => { clockNow = Date.now(); clockListeners.forEach((f) => f()); }, 1000);
+  return () => { clockListeners.delete(l); if (!clockListeners.size && clockTimer) { clearInterval(clockTimer); clockTimer = null; } };
+}
+export const useNow = () => useSyncExternalStore(subscribeClock, () => clockNow, () => 0);
+
+/** "updated 12s ago" that ticks every second; full timestamp on hover. */
+export function Ago({ ts, prefix = "", className }: { ts: number | null | undefined; prefix?: string; className?: string }) {
+  useNow();
+  if (!ts) return null;
+  return <time dateTime={new Date(ts * 1000).toISOString()} title={new Date(ts * 1000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" }) + " IST"} className={cn("num", className)} suppressHydrationWarning>{prefix}{ago(ts)}</time>;
+}
+
+/** "Source · updated 12s ago" line. The age ticks every second. */
 export function SourceLine({ source, url, asOf, status, extra, className, exchange, id }: { source: string | null; url?: string | null; asOf: number | null; status: FeedStatus; extra?: React.ReactNode; className?: string; exchange?: string | null; id?: string | null }) {
-  const [, tick] = useState(0);
-  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 5000); return () => clearInterval(t); }, []);
   return (
     <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle", className)}>
       <StatusBadge status={status} />
@@ -37,7 +52,7 @@ export function SourceLine({ source, url, asOf, status, extra, className, exchan
         <span>Source: {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-fg">{source}</a> : source}</span>
       ) : status === "awaiting_feed" ? <span>No free source for this value</span> : null}
       {exchange ? <span>· Exchange: {exchange}</span> : null}
-      {asOf ? <span className="num" title={new Date(asOf * 1000).toISOString()}>· updated {ago(asOf)}</span> : null}
+      {asOf ? <span>· <Ago ts={asOf} prefix="updated " /></span> : null}
       {id ? <span className="num">· {id}</span> : null}
       {extra}
     </div>

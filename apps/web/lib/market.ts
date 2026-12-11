@@ -56,7 +56,7 @@ export function useConnection(): Conn {
 export class MarketApiError extends Error {}
 
 /* ------------------------------------------------------------------ raw snapshot shapes (data branch) */
-interface RawQuote {
+export interface RawQuote {
   id: string; name: string; short: string; group: string; kind: string; currency: string; decimals: number; exchange: string; exchange_name: string;
   industry?: string | null; price: number | null; change: number | null; change_pct: number | null; prev_close: number | null; open: number | null;
   high: number | null; low: number | null; volume: number | null; as_of: number | null; fetched_at: number | null; status: string;
@@ -101,6 +101,9 @@ function toQuote(r: RawQuote): QuoteItem {
     exchange_name: r.exchange_name, instrument_id: r.id, last_update: r.as_of ?? r.fetched_at, industry: r.industry ?? null, attempts: r.attempts,
   };
 }
+
+/** Normalise a raw snapshot quote (status computed from session and age). */
+export const quoteFromRaw = (r: RawQuote): QuoteItem => toQuote(r);
 
 /* ------------------------------------------------------------------ optional extra source: TradingWave API (Render) */
 async function apiGet<T>(path: string, timeoutMs = 20000): Promise<T> {
@@ -325,6 +328,8 @@ export function putQuotes(items: QuoteItem[]) {
     quotes.set(it.id, it); emit(it.id);
   }
 }
+/** Current value of a quote in the in-memory store (live crypto ticks included), without subscribing. */
+export const peekQuote = (id: string): QuoteItem | undefined => quotes.get(id);
 export function useQuote(id: string): QuoteItem | undefined {
   return useSyncExternalStore(
     (l) => { let s = idListeners.get(id); if (!s) { s = new Set(); idListeners.set(id, s); } s.add(l); return () => { s!.delete(l); }; },

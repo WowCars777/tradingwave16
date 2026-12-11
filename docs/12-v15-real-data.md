@@ -34,7 +34,7 @@ A drill can be run from the Actions tab with `disable_providers=yahoo_q1,yahoo_q
 | Chart history 5m · 15m · 30m · 1h · 4h · 1D · 1W | Yahoo chart (`5d/5m`, `1mo/60m`, `1y/1d`, `5y/1wk`) → CNBC charts (`5D`, `1Y`, `5Y`) → Stooq daily/weekly CSV → last good. 15m/30m are aggregated from 5m, 4h from 1h (marked `derived_from`). Crypto charts come straight from Coinbase REST candles in the browser (1m…1W). | DELAYED |
 | News | Economic Times (markets, economy), Mint (markets, economy), Business Standard, BusinessLine, Google News topic searches (incl. Moneycontrol stories — Moneycontrol's own RSS stopped updating in 2024). Deduplicated by link and normalised headline; tags from headline words. | headline + time + link |
 | Economic calendar | `nfs.faireconomy.media/ff_calendar_thisweek.json` → `cdn-nfs` mirror → `…thisweek.xml` → last good | DELAYED / STALE |
-| WaveAI | Render API gateway (Gemini → Groq → OpenRouter free → Cerebras → Mistral → GitHub Models, keys on Render) → Pollinations (keyless) → LLM7 (keyless free tier) → built-in educational answers | provider named on every reply |
+| WaveAI | Render API gateway (Gemini → Groq → OpenRouter free → Cerebras → Mistral → GitHub Models, keys on Render; signed in only) → Pollinations `text.pollinations.ai/openai` (keyless, streaming) → LLM7 `api.llm7.io` `default` → `fast` (keyless, streaming) → Pollinations GET mirror → built-in answers with the live data block | provider, model and data timestamp named on every reply |
 
 Order was chosen from what actually answered when tested on 11 Dec 2026: Yahoo chart answered for all 84 non-crypto
 instruments; with Yahoo disabled, CNBC answered for all but SENSEX (CNBC quote not entitled — Moneycontrol answered) and
@@ -101,3 +101,23 @@ is called; a post-filter withholds replies that slip into advice; every reply en
 Set on the Render service (Environment) to enable the API gateway's LLMs: `GEMINI_API_KEY`, `GROQ_API_KEY`,
 `OPENROUTER_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`, `GITHUB_MODELS_TOKEN` (optionally `LLM_PRIORITY`). The public
 site does not need any of them. Repository variable `NEXT_PUBLIC_API_URL` still points the site at the API.
+
+## 9. v16 — WaveAI failover and grounding (tested 11 Dec 2026)
+
+Keyless endpoints tested from a datacenter IP with `Origin: https://wowcars777.github.io`:
+
+| Endpoint | Result | CORS | Limit behaviour |
+|---|---|---|---|
+| `POST text.pollinations.ai/openai` (model `openai`, served as `gpt-6-luna-classic`) | 200, SSE streaming works | `*`, exposes `Retry-After` | HTTP 402 `FREE_LIMIT` "1 reply every 45 seconds per IP"; requests from a `localhost` origin get 403 "Missing Turnstile token" |
+| `GET text.pollinations.ai/{prompt}` | 200 | `*` | same 45 s allowance as the POST route |
+| `POST api.llm7.io/v1/chat/completions` (`default`, `fast` → Mistral Nemo) | 200, SSE streaming works | `*` (preflight OK) | HTTP 429 with `retry_after` in the JSON body (header not exposed to browsers); other listed models need a key (401/402) |
+| `gen.pollinations.ai`, DeepInfra, OpenRouter, Hack Club AI, api.airforce, g4f.space, ApiFreeLLM, mlvoca | not keyless any more (401/402/403/405) or not reachable | — | not used |
+
+`lib/waveai-free.ts` tries the chain in order with a 20 s first-byte timeout, a 20 s idle-stream timeout and a 75 s total
+timeout per provider. A rate limit stores a cooldown in `localStorage` (`tw.waveai.cooldown.v2`) from `Retry-After`,
+`retry_after` or "retry after N s"; a key/Turnstile wall cools the provider for 15–60 min; other errors back off
+exponentially (30 s → 15 min). Replies stream token by token; the output guardrail checks the text as it arrives and
+withholds a reply that slips into advice. `lib/waveai-context.ts` injects the snapshot values for NIFTY 50, SENSEX and
+India VIX plus every instrument the question names (indices, commodities, FX, crypto, any NIFTY 50 stock by symbol, name
+or alias), each with status and IST as-of time; live crypto WebSocket ticks win over the snapshot. Each reply shows
+"Answered by <provider · model>", "Data: snapshot <time> IST · NIFTY 50 <status>", latency and the failover path.
