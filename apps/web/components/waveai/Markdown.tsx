@@ -42,6 +42,20 @@ export function Markdown({ text }: { text: string }) {
       );
       continue;
     }
+    const h = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (h) {
+      blocks.push(<h4 key={key++} className={h[1].length <= 2 ? "mb-1 mt-3 font-display text-[1.2rem] leading-snug text-fg" : "mb-1 mt-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-fg"}>{inline(h[2])}</h4>);
+      i++; continue;
+    }
+    if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) { blocks.push(<hr key={key++} className="my-3 border-line/60" />); i++; continue; }
+    if (/^\s*\d+[.)] /.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\s*\d+[.)] /.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+[.)] /, ""));
+      blocks.push(<ol key={key++} className="my-1.5 space-y-1 pl-1">{items.map((it, j) => (
+        <li key={j} className="flex gap-2"><span aria-hidden className="num shrink-0 text-accent">{j + 1}.</span><span className="min-w-0">{inline(it)}</span></li>
+      ))}</ol>);
+      continue;
+    }
     if (/^\s*[-*] /.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*[-*] /.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*] /, ""));
@@ -52,7 +66,7 @@ export function Markdown({ text }: { text: string }) {
     }
     if (!line.trim()) { i++; continue; }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !lines[i].startsWith("```") && !/^\s*[-*] /.test(lines[i]) && !/^\s*\|.*\|\s*$/.test(lines[i])) para.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !lines[i].startsWith("```") && !/^\s*[-*] /.test(lines[i]) && !/^\s*\d+[.)] /.test(lines[i]) && !/^\s{0,3}#{1,6}\s/.test(lines[i]) && !/^\s*\|.*\|\s*$/.test(lines[i])) para.push(lines[i++]);
     blocks.push(<p key={key++} className="my-1.5">{para.map((p, j) => <Fragment key={j}>{j > 0 && <br />}{inline(p)}</Fragment>)}</p>);
   }
   return <div className="text-sm leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{blocks}</div>;
@@ -60,7 +74,7 @@ export function Markdown({ text }: { text: string }) {
 
 function inline(s: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  const re = /(\*\*[^*]+\*\*|`[^`]+`|(?<![\w*])\*[^*\s][^*]*\*(?![\w*])|(?<![\w])_[^_\s][^_]*_(?![\w]))/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let k = 0;
@@ -69,6 +83,7 @@ function inline(s: string): ReactNode[] {
     const t = m[0];
     out.push(t.startsWith("**")
       ? <strong key={k++} className="font-semibold text-fg">{t.slice(2, -2)}</strong>
+      : t.startsWith("*") || t.startsWith("_") ? <em key={k++}>{t.slice(1, -1)}</em>
       : <code key={k++} className="num rounded-md border border-line/60 bg-raised/70 px-1 py-px text-[0.85em]">{t.slice(1, -1)}</code>);
     last = m.index + t.length;
   }
