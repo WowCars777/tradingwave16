@@ -22,7 +22,7 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: strin
     <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         {eyebrow && <div className="label mb-1.5">{eyebrow}</div>}
-        <h1 className="text-2xl font-semibold tracking-tight md:text-[28px]">{title}</h1>
+        <h1 className="font-display text-[2rem] leading-[1.05] md:text-[2.5rem]">{title}</h1>
         {subtitle && <p className="mt-1.5 max-w-2xl text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/format";
 import { FOOTER, MARKET_LINKS, PLATFORM_LINKS, PRIMARY_NAV } from "@/components/site/nav";
 import { ConsentBanner } from "@/components/site/Consent";
+import { FeedPill } from "@/components/market/FeedPill";
 
 type MenuKey = "markets" | "platform" | null;
 
@@ -67,13 +68,13 @@ export function SiteHeader() {
             <div key={n.href} className={cn("relative", n.wide && "hidden min-[1380px]:block")} onMouseEnter={() => n.menu && enter(n.menu)} onMouseLeave={() => n.menu && leave()}>
               {n.menu ? (
                 <button aria-expanded={menu === n.menu} aria-haspopup="true" onClick={() => setMenu(menu === n.menu ? null : n.menu!)}
-                  className={cn("group relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-[13px] font-medium transition", active(n.href) || menu === n.menu ? "text-fg" : "text-muted hover:text-fg")}>
+                  className={cn("group relative flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium transition min-[1560px]:px-2.5", active(n.href) || menu === n.menu ? "text-fg" : "text-muted hover:text-fg")}>
                   {n.label} <ChevronDown size={13} className={cn("transition", menu === n.menu && "rotate-180")} />
                 </button>
               ) : (
-                <Link href={n.href} className={cn("group relative block rounded-lg px-2.5 py-2 text-[13px] font-medium transition", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
+                <Link href={n.href} className={cn("group relative block whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium transition min-[1560px]:px-2.5", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
                   {n.label}
-                  <span className={cn("absolute inset-x-2.5 -bottom-px h-px origin-left bg-gradient-to-r from-accent to-accent2 transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+                  <span className={cn("absolute inset-x-2.5 -bottom-px h-px origin-left bg-accent transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
                 </Link>
               )}
               <AnimatePresence>{n.menu && menu === n.menu && <MegaMenu which={n.menu} onClose={() => setMenu(null)} />}</AnimatePresence>
@@ -81,13 +82,14 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <FeedPill compactUntil="min-[1600px]" className="hidden min-[360px]:inline-flex" />
           <ThemeToggle />
           {authed ? (
-            <Link href="/app" className="btn-primary hidden h-9 sm:inline-flex">Open dashboard <ArrowRight size={14} /></Link>
+            <Link href="/app" className="btn-primary hidden h-9 whitespace-nowrap sm:inline-flex">Open dashboard <ArrowRight size={14} /></Link>
           ) : (
             <>
-              <Link href="/login" className="btn hidden h-9 text-muted hover:text-fg sm:inline-flex">Sign In</Link>
-              <Link href="/signup" className="btn-primary hidden h-9 sm:inline-flex">Sign Up <ArrowRight size={14} /></Link>
+              <Link href="/login" className="btn hidden h-9 whitespace-nowrap text-muted hover:text-fg sm:inline-flex">Sign In</Link>
+              <Link href="/signup" className="btn-primary hidden h-9 whitespace-nowrap sm:inline-flex">Sign Up <ArrowRight size={14} /></Link>
             </>
           )}
           <button className="btn-ghost h-9 w-9 !p-0 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>

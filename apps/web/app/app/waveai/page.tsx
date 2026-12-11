@@ -91,7 +91,7 @@ function Guardrails({ status, usage }: { status: AiStatus | null; usage: AiUsage
             <span className="num text-subtle">{usage.user.today.requests}/{usage.limits.requests_per_user_per_day}</span></div>
           <div className="h-1.5 overflow-hidden rounded-full bg-raised" role="progressbar" aria-label="Daily WaveAI requests used"
             aria-valuemin={0} aria-valuemax={usage.limits.requests_per_user_per_day} aria-valuenow={usage.user.today.requests}>
-            <div className="h-full rounded-full bg-gradient-to-r from-accent to-accent2"
+            <div className="h-full rounded-full bg-accent"
               style={{ width: `${Math.min(100, (usage.user.today.requests / Math.max(1, usage.limits.requests_per_user_per_day)) * 100)}%` }} />
           </div>
           <div className="num mt-1.5 text-subtle">{(usage.user.today.prompt_tokens + usage.user.today.completion_tokens).toLocaleString("en-IN")} tokens · {usage.user.today.tool_calls} tool calls</div>
@@ -253,7 +253,7 @@ function Workspace() {
         <div>
           <div className="label mb-1 hidden md:block">Assistant</div>
           <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight md:text-[28px]">
-            <span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">WaveAI</span>
+            <span className="bg-accent bg-clip-text text-transparent">WaveAI</span>
             <span className="text-fg">workspace</span>
           </h1>
         </div>

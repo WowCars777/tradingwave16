@@ -24,7 +24,7 @@ export default function PricingPage() {
           <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
             <div className="mx-auto max-w-2xl text-center">
               <div className="label">Pricing</div>
-              <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Pay for the research you run.</h1>
+              <h1 className="mt-3 font-display text-5xl leading-[1.02] md:text-6xl">Pay for the research you <em className="text-gradient-accent pr-[0.06em]">run.</em></h1>
               <p className="mt-4 text-muted">Start free, upgrade when your backtests and paper deployments outgrow it. Every plan includes Indian charge models, the strategy validator and the full audit trail.</p>
             </div>
             <div className="mt-10"><PricingPlans /></div>

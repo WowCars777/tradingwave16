@@ -18,7 +18,7 @@ export function SplitReveal({ lines, className, delay = 0, as: Tag = "h1", accen
             const accent = accentLast && li === lines.length - 1 && wi === arr.length - 1;
             return (
               <span key={wi} className="inline-block overflow-hidden pb-[0.12em] align-top" style={{ marginRight: wi < arr.length - 1 ? "0.26em" : 0 }}>
-                <motion.span className={cn("inline-block will-change-transform", accent && "text-gradient-accent")}
+                <motion.span className={cn("inline-block will-change-transform", accent && "text-gradient-accent italic pr-[0.08em]")}
                   initial={reduce ? false : { y: "110%", rotate: 4, opacity: 0 }} animate={{ y: "0%", rotate: 0, opacity: 1 }}
                   transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.075 }}>{word}</motion.span>
               </span>
@@ -78,7 +78,7 @@ export function SectionHead({ eyebrow, title, sub, align = "left", action }: { e
         <motion.div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent" initial={reduce ? false : { opacity: 0, x: -8 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, ease: EASE }}>
           <span className="h-px w-6 bg-accent" aria-hidden />{eyebrow}
         </motion.div>
-        <h2 className="mt-4 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.06] tracking-[-0.035em]">
+        <h2 className="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.02]">
           <span className="block overflow-hidden pb-[0.1em]">
             <motion.span className="block" initial={reduce ? false : { y: "105%" }} animate={inView ? { y: "0%" } : {}} transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}>{title}</motion.span>
           </span>

@@ -24,12 +24,13 @@ export default {
       fontFamily: {
         sans: ["var(--font-geist-sans)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ["var(--font-display)", "Iowan Old Style", "Georgia", "serif"],
       },
       borderRadius: { xl: "14px", "2xl": "18px" },
-      fontSize: { "display": ["clamp(2.6rem, 6.2vw, 5.4rem)", { lineHeight: "1.02", letterSpacing: "-0.045em" }] },
+      fontSize: { "display": ["clamp(2.9rem, 7vw, 6.2rem)", { lineHeight: "0.98", letterSpacing: "-0.02em" }] },
       boxShadow: {
         glass: "0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.5)",
-        glow: "0 0 0 1px rgb(var(--accent) / 0.35), 0 8px 30px -10px rgb(var(--accent) / 0.45)",
+        glow: "0 0 0 1px rgb(var(--accent) / 0.25), 0 10px 28px -14px rgb(var(--accent) / 0.55)",
       },
       keyframes: {
         shimmer: { "100%": { transform: "translateX(100%)" } },

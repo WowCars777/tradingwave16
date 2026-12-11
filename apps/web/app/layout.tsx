@@ -1,12 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "./providers";
 import { themeInitScript } from "@/lib/theme";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
-const DESCRIPTION = "Navigate Markets. Trade With Intelligence. Global market dashboard for Indian and world markets — live crypto, ECB forex reference rates, exchange sessions, news and economic calendar — plus algorithmic strategy building, backtesting and paper trading.";
+const display = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-display", display: "swap", fallback: ["Iowan Old Style", "Georgia", "serif"],
+});
+
+const DESCRIPTION = "Navigate Markets. Trade With Intelligence. Global market dashboard for Indian and world markets — live crypto, delayed indices, stocks, futures and forex, exchange sessions, news and economic calendar — plus algorithmic strategy building, backtesting and paper trading.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
@@ -20,7 +29,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`, type: "image/svg+xml" }] },
 };
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#040916" }, { media: "(prefers-color-scheme: light)", color: "#F6F8FB" }],
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#08090B" }, { media: "(prefers-color-scheme: light)", color: "#F8F7F3" }],
 };
 
 const jsonLd = {
@@ -34,7 +43,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`dark ${GeistSans.variable} ${GeistMono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

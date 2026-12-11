@@ -21,7 +21,7 @@ const TF_SEC: Record<string, number> = { "1m": 60, "3m": 180, "5m": 300, "15m": 
 const REFRESH: Record<string, number> = { "1m": 30000, "3m": 45000, "5m": 90000, "15m": 120000, "30m": 180000, "1h": 300000, "4h": 600000, "1d": 900000, "1w": 1800000 };
 const VENUE_LABEL: Record<string, string> = { "": "Best available", COINBASE: "Coinbase", KRAKEN: "Kraken" };
 const OVERLAYS: { k: Overlay; label: string; swatch: string }[] = [
-  { k: "volume", label: "Volume", swatch: "bg-accent/50" }, { k: "ema", label: "EMA 20", swatch: "bg-[#f5b84b]" }, { k: "sma", label: "SMA 50", swatch: "bg-accent2" },
+  { k: "volume", label: "Volume", swatch: "bg-accent/50" }, { k: "ema", label: "EMA 20", swatch: "bg-[#5ec4d8]" }, { k: "sma", label: "SMA 50", swatch: "bg-accent2" },
   { k: "vwap", label: "VWAP", swatch: "bg-[#c084fc]" }, { k: "bb", label: "Bollinger 20,2", swatch: "bg-slate-400" }, { k: "supertrend", label: "Supertrend 10,3", swatch: "bg-up" },
   { k: "rsi", label: "RSI 14", swatch: "bg-accent" }, { k: "macd", label: "MACD 12,26,9", swatch: "bg-accent2" },
 ];

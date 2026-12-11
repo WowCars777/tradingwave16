@@ -38,7 +38,7 @@ function MarketPulse() {
   const ex = (data?.exchanges ?? []).filter((s) => ["NSE", "NYSE", "LSE", "TSE", "HKEX", "CRYPTO"].includes(s.id));
   return (
     <div className="relative">
-      <div className="absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(55%_55%_at_60%_40%,rgb(var(--accent)/0.22),transparent_70%)] blur-2xl" aria-hidden />
+      <div className="absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(55%_55%_at_60%_40%,rgb(var(--accent)/0.10),transparent_70%)] blur-2xl" aria-hidden />
       <div className="card-premium overflow-hidden backdrop-blur-xl">
         <div className="glow-ring" aria-hidden />
         <div className="flex items-center justify-between border-b border-line/60 px-4 py-3">
@@ -59,7 +59,7 @@ export function Hero() {
   const reduce = useReducedMotion();
   return (
     <section className="noise relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(80%_60%_at_50%_-10%,rgb(var(--accent-2)/0.16),transparent_60%),radial-gradient(50%_40%_at_90%_30%,rgb(var(--accent)/0.12),transparent_70%)]" aria-hidden />
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(70%_55%_at_30%_-10%,rgb(var(--accent)/0.10),transparent_60%),radial-gradient(45%_40%_at_95%_25%,rgb(var(--accent-2)/0.07),transparent_70%)]" aria-hidden />
       <div className="grid-bg absolute inset-0 -z-10 [mask-image:radial-gradient(75%_65%_at_50%_35%,black,transparent)]" aria-hidden />
       <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 pb-20 pt-14 md:px-8 lg:grid-cols-[1.25fr_0.9fr] lg:pb-28 lg:pt-24">
         <div>
@@ -69,7 +69,7 @@ export function Hero() {
             Market intelligence for <RotatingWords words={["Indian equities", "derivatives", "commodities", "global indices", "crypto", "forex"]} className="font-medium text-fg" />
           </motion.div>
           <SplitReveal lines={["Navigate Markets.", "Trade With Intelligence."]} accentLast delay={0.15}
-            className="mt-7 text-display font-semibold" />
+            className="mt-7 font-display text-display" />
           <motion.p initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
             className="mt-7 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
             Discover global financial markets, track opportunities, analyze market movements and automate your trading strategies with TradingWave — your intelligent destination for modern trading.

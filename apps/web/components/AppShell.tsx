@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Logo, LogoMark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { FeedPill } from "./market/FeedPill";
 import { ApiBanner } from "./ApiBanner";
 import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
@@ -189,7 +190,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
             </span>
             <span className="hidden items-center gap-1.5 rounded-full border border-warn/40 px-2.5 py-1 text-warn sm:inline-flex">Live trading locked</span>
           </div>
-          <div className="ml-auto flex items-center gap-2"><ThemeToggle /></div>
+          <div className="ml-auto flex items-center gap-2"><FeedPill /><ThemeToggle /></div>
         </header>
         {!guest && <ApiBanner />}
         {admin && user?.role === "admin" && !user.session_mfa && (

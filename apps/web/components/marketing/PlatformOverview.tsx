@@ -52,9 +52,9 @@ export function PlatformOverview() {
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" /> The TradingWave platform · India-first algorithmic trading
               </motion.div>
               <motion.h1 {...fade} transition={{ ...fade.transition, delay: 0.05 }}
-                className="mt-6 text-[40px] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[64px]">
+                className="mt-6 font-display text-[46px] leading-[1] sm:text-6xl lg:text-[76px]">
                 Trade smarter.<br />
-                <span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Automate better.</span>
+                <em className="text-gradient-accent pr-[0.06em]">Automate better.</em>
               </motion.h1>
               <motion.p {...fade} transition={{ ...fade.transition, delay: 0.1 }} className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
                 Build rules-based strategies visually, in plain English or in code. Backtest them with real Indian charges, rehearse in paper trading,
@@ -65,8 +65,8 @@ export function PlatformOverview() {
                 <Link href="/platform#flow" className="btn-ghost h-11 px-5">See the workflow</Link>
               </motion.div>
               <motion.dl {...fade} transition={{ ...fade.transition, delay: 0.2 }} className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line/60 pt-6">
-                {[["8", "stage pipeline"], ["7", "WaveAI agents"], ["100%", "reproducible backtests"]].map(([v, l]) => (
-                  <div key={l}><dt className="sr-only">{l}</dt><dd className="num text-2xl font-semibold">{v}</dd><div className="mt-1 text-xs text-muted">{l}</div></div>
+                {[["8", "pipeline stages, create → optimize"], ["SHA-256", "hash on every backtest result"], ["Locked", "live orders until regulatory approval"]].map(([v, l]) => (
+                  <div key={l}><dt className="sr-only">{l}</dt><dd className="num text-xl font-semibold">{v}</dd><div className="mt-1 text-xs text-muted">{l}</div></div>
                 ))}
               </motion.dl>
             </div>
@@ -81,7 +81,7 @@ export function PlatformOverview() {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <motion.div {...fade} className="max-w-2xl">
               <div className="label">The pipeline</div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">From idea to execution, one disciplined path.</h2>
+              <h2 className="mt-3 font-display text-4xl md:text-5xl">From idea to execution, one disciplined path.</h2>
               <p className="mt-4 text-muted">Every strategy moves through the same gates. Nothing reaches a broker without being backtested and rehearsed first.</p>
             </motion.div>
             <ol className="relative mt-14 grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/70 sm:grid-cols-2 lg:grid-cols-4">
@@ -106,7 +106,7 @@ export function PlatformOverview() {
             <motion.div {...fade} className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <div className="label">Modules</div>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">An institutional stack, sized for one trader.</h2>
+                <h2 className="mt-3 font-display text-4xl md:text-5xl">An institutional stack, sized for one trader.</h2>
               </div>
               <Link href="/platform/strategy-builder" className="btn-ghost self-start md:self-auto">Feature details <ArrowRight size={14} /></Link>
             </motion.div>
@@ -138,7 +138,7 @@ export function PlatformOverview() {
           <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.3fr]">
             <motion.div {...fade}>
               <div className="label">Markets</div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">India first. The world next.</h2>
+              <h2 className="mt-3 font-display text-4xl md:text-5xl">India first. The world next.</h2>
               <p className="mt-4 text-muted">Jurisdiction, currency, trading calendar, charges and eligibility are data-driven — new markets are added per jurisdiction after legal review.</p>
             </motion.div>
             <motion.ul {...fade} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -157,7 +157,7 @@ export function PlatformOverview() {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <motion.div {...fade} className="mx-auto max-w-2xl text-center">
               <div className="label">Pricing</div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Start free. Upgrade when you outgrow it.</h2>
+              <h2 className="mt-3 font-display text-4xl md:text-5xl">Start free. Upgrade when you outgrow it.</h2>
               <p className="mt-4 text-muted">Prices in rupees before 18% GST. Pro and Elite include a 14-day free trial.</p>
             </motion.div>
             <div className="mt-10"><PricingPlans compact /></div>

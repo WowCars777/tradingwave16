@@ -46,6 +46,7 @@ function FactCards() {
 
 export function Insights() {
   const reduce = useReducedMotion();
+  const movers = useMarketFetch<MoversResponse>("/market/movers?market=nse&kind=gainers&limit=1", 120000);
   const picks = ["backtesting-pitfalls", "options-basics", "position-sizing", "reading-rsi"].map((s) => ARTICLES.find((a) => a.slug === s)!);
   return (
     <Section id="insights">
@@ -54,7 +55,7 @@ export function Insights() {
         action={<Link href="/learn" className="btn-ghost h-10 shrink-0">Learning Academy <ArrowRight size={14} /></Link>} />
       <div className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
         <motion.div {...(reduce ? {} : reveal)} className="card-premium p-5 md:p-6">
-          <div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent"><Database size={14} /> Factual · from real data</span><StatusBadge status="delayed" /></div>
+          <div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent"><Database size={14} /> Factual · from real data</span>{movers.data ? <StatusBadge status={movers.data.status} /> : null}</div>
           <h3 className="mt-3 text-xl font-semibold tracking-tight">Today in the data</h3>
           <p className="mt-1 text-sm text-muted">Computed from the same sources as the dashboard. No commentary, no prediction.</p>
           <div className="mt-5"><FactCards /></div>
@@ -145,10 +146,10 @@ export function WhyTradingWave() {
 export function FinalCta() {
   return (
     <section className="relative overflow-hidden border-t border-line/50 py-24 md:py-32">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_100%,rgb(var(--accent)/0.18),transparent_70%),radial-gradient(40%_50%_at_20%_0%,rgb(var(--accent-2)/0.14),transparent_70%)]" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_100%,rgb(var(--accent)/0.10),transparent_70%),radial-gradient(40%_50%_at_20%_0%,rgb(var(--accent-2)/0.06),transparent_70%)]" aria-hidden />
       <div className="grid-bg absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_60%,black,transparent)]" aria-hidden />
       <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
-        <motion.h2 {...reveal} className="text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.04] tracking-[-0.04em]"><span className="text-gradient">Your Trading Journey Starts Here.</span></motion.h2>
+        <motion.h2 {...reveal} className="font-display text-[clamp(2.6rem,6vw,4.8rem)] leading-[1]">Your trading journey <em className="text-gradient-accent pr-[0.06em]">starts here.</em></motion.h2>
         <motion.p {...reveal} className="mx-auto mt-6 max-w-2xl text-base text-muted md:text-lg">Explore the markets, build your strategies and experience a smarter approach to systematic trading.</motion.p>
         <motion.div {...reveal} className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href="/signup" className="btn-primary h-12 px-7 text-[15px]">Create Free Account <ArrowRight size={16} /></Link>
