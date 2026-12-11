@@ -30,7 +30,7 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
           const hot = p.code === "pro";
           return (
             <div key={p.code} className={cn("relative flex flex-col rounded-2xl border bg-surface p-6", hot ? "border-accent/60 shadow-glow" : "border-line")}>
-              {hot && <span className="absolute -top-2.5 left-6 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-bg">Most popular</span>}
+              {hot && <span className="absolute -top-2.5 left-6 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-bg">Recommended</span>}
               <div className="text-sm font-semibold">{p.name}</div>
               <p className="mt-1 min-h-[40px] text-sm text-muted">{p.tagline}</p>
               <div className="mt-4 flex items-baseline gap-1.5">

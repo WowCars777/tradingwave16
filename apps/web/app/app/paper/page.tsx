@@ -15,7 +15,7 @@ export default function PaperPage() {
     <>
       <PageHeader eyebrow="Simulation" title="Paper trading" subtitle="Practise with virtual money at real, delayed market prices. Orders fill only while the market is open, with Indian charges — and never reach a broker." />
       <PaperLab />
-      {status === "authed" && (
+      {status === "authed" && process.env.NEXT_PUBLIC_SHOW_SYNTHETIC_ENGINE === "1" && (
         <details className="panel mt-8 p-4">
           <summary className="cursor-pointer text-sm font-medium">Server strategy deployments <span className="text-xs text-warn">(runs on the API&apos;s synthetic bars — testing only)</span></summary>
           <div className="mt-4"><ServerPaper /></div>
